@@ -13,6 +13,7 @@
   <a href="projects/README.md">Projects</a> ·
   <a href="cloudflare/README.md">Learn Cloudflare</a> ·
   <a href="media/README.md">Animation Gallery</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="memories/README.md">Memories</a> ·
   <a href="workspace/README.md">Workspace</a> ·
@@ -41,14 +42,15 @@ This repository is a public documentation snapshot of selected Notion knowledge.
 | Learn Cloudflare from beginner to maintainer | [Cloudflare Learning Hub](cloudflare/README.md) |
 | Understand Workers and Wrangler | [Workers fundamentals](cloudflare/workers-fundamentals.md) |
 | Learn Queues, retries, and idempotency | [Queues and event-driven design](cloudflare/queues-and-events.md) |
-| Learn D1, KV, Durable Objects, and R2 | [Data and storage guides](cloudflare/README.md) |
-| Understand webhook validation and Meta event handling | [Webhook engineering](cloudflare/webhook-engineering.md) |
+| Learn D1, KV, Durable Objects, and R2 | [Storage and recovery guides](cloudflare/README.md) |
+| Understand API design and webhook validation | [API design](cloudflare/api-design.md) · [Webhook engineering](cloudflare/webhook-engineering.md) |
 | Understand security and trust boundaries | [Security model](cloudflare/security-model.md) |
-| Troubleshoot and operate services | [Incident runbooks](cloudflare/incident-runbooks.md) |
+| Troubleshoot incidents | [Incident runbooks](cloudflare/incident-runbooks.md) |
 | Practice with safe exercises | [Hands-on labs](cloudflare/learning-labs.md) |
-| Understand project design choices | [RUA architecture decisions](cloudflare/architecture-decisions.md) |
-| Explore DEWAWIBU account and payment design | [DEWAWIBU project guides](projects/README.md) |
+| Understand project decisions | [RUA architecture decisions](cloudflare/architecture-decisions.md) |
+| Explore DEWAWIBU account, payments, and architecture | [DEWAWIBU project guides](projects/README.md) |
 | View all ten animations from the X post | [ARTIFICIAL MESSIAH WAR gallery](media/README.md) |
+| Contribute a source-backed improvement | [Contributing guide](CONTRIBUTING.md) |
 | Find original Notion source records | [Source manifest](SOURCES.md) |
 
 ## Project portfolio
