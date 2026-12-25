@@ -1,6 +1,6 @@
 # Documentation Guide
 
-This repository combines selected Notion exports, curated project records, and educational documentation. Use this guide to understand the structure and choose a safe reading path.
+This repository combines selected Notion exports, curated project records, educational material, and source-attributed external media. Use this page to navigate the knowledge base and understand the evidence behind each document.
 
 ## Recommended reading paths
 
@@ -8,20 +8,25 @@ This repository combines selected Notion exports, curated project records, and e
 1. Start with the [repository homepage](../README.md).
 2. Browse the [project index](../projects/README.md).
 3. Choose a project overview and note its snapshot date.
-4. Read the [Cloudflare learning hub](../cloudflare/README.md) if you want to understand the infrastructure.
+4. Read the [Cloudflare learning hub](../cloudflare/README.md).
 5. Use the [glossary](../cloudflare/glossary.md) when technical terms are unfamiliar.
+6. Open the [animation gallery](../media/README.md) for the referenced X post.
 
 ### RUA maintainer
 1. Read the [RUA project overview](../projects/rua-whatsapp-cloud-api-cloudflare-worker.md).
 2. Review the [RUA platform architecture](../cloudflare/rua-platform.md).
 3. Follow the [Cloudflare learning path](../cloudflare/learning-path.md).
-4. Read the [security model](../cloudflare/security-model.md) and [operations guide](../cloudflare/operations.md).
+4. Read the [security model](../cloudflare/security-model.md), [reliability guide](../cloudflare/reliability-patterns.md), and [operations guide](../cloudflare/operations.md).
 5. Practice with the [hands-on labs](../cloudflare/learning-labs.md) using synthetic data only.
+6. Review [architecture decisions](../cloudflare/architecture-decisions.md) before proposing structural changes.
 
 ### DEWAWIBU WEB reader
 1. Read the [DEWAWIBU WEB overview](../projects/dewawibu-web-universal-digital-universe.md).
-2. Open its [full Notion source export](../archive/raw/notion-dewawibu-web-universal-digital-universe.md).
-3. Keep its Worker, D1 database, credentials, and deployment separate from RUA.
+2. Read the [architecture guide](../projects/dewawibu-architecture-guide.md).
+3. Review [accounts and membership](../projects/dewawibu-account-and-membership.md).
+4. Review [payments and integrations](../projects/dewawibu-payments-and-integrations.md).
+5. Review [security and release readiness](../projects/dewawibu-security-and-release.md).
+6. Open its [full Notion source export](../archive/raw/notion-dewawibu-web-universal-digital-universe.md).
 
 ## Archive principles
 
@@ -32,7 +37,8 @@ This repository combines selected Notion exports, curated project records, and e
 | Date-aware | Operational statements are tied to a snapshot date or source metadata. |
 | Honest status | Planned, staged, deployed, verified, and not-tested states are not interchangeable. |
 | Public-safe | The repository is public; secrets and customer content must never be committed. |
-| Learning-oriented | Educational guides explain concepts and identify where examples are illustrative rather than production-ready. |
+| Learning-oriented | Educational guides explain concepts and identify examples that are not production-ready. |
+| Attribution-aware | External media galleries retain the original source link and do not imply ownership. |
 
 ## Project separation
 
@@ -47,6 +53,15 @@ flowchart TD
 - RUA uses its own Meta WhatsApp webhook, Workers, Queues, and support D1 database.
 - DEWAWIBU WEB uses its own public portal Worker and D1 database.
 - Similar use of Cloudflare does not make the projects one deployment or one security boundary.
+
+## Source-backed facts versus learning recommendations
+
+Each project guide should distinguish:
+- **Recorded fact:** explicitly stated in the source page or deployment record.
+- **Historical status:** a fact tied to an earlier snapshot.
+- **Recommendation:** an engineering suggestion, not necessarily implemented.
+- **Illustrative example:** teaching code or diagrams that are not production configuration.
+- **Unverified:** a claim that requires a new live check.
 
 ## How to update an export
 
@@ -68,9 +83,11 @@ flowchart TD
 - [ ] No payment, privacy, advertising, or legal readiness claim without evidence.
 - [ ] No RUA / DEWAWIBU infrastructure crossover.
 - [ ] No tutorial exercise points at production resources.
+- [ ] External media retains source and creator attribution.
 
 ## Source references
 
 - [Notion Agent Operating Guide](../documents/agent-operating-guide.md)
 - [Original RUA export](../archive/raw/notion-rua-whatsapp-cloud-api-cloudflare-worker.md)
 - [Original DEWAWIBU WEB export](../archive/raw/notion-dewawibu-web-universal-digital-universe.md)
+- [Original X post for media gallery](https://x.com/KungfuHavestyle/status/2136181124699427291)
