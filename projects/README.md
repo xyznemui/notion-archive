@@ -12,9 +12,12 @@ Two main project records are preserved in this archive. They share documentation
 RUA keeps Meta Business Agent as its primary customer responder. The Cloudflare Worker handles webhook processing and operational sidecars. The integration Worker was recorded in safe dry-run mode.
 
 - [Curated architecture and operational overview](rua-whatsapp-cloud-api-cloudflare-worker.md)
-- [Cloudflare infrastructure documentation](../cloudflare/README.md)
-- [Cloudflare Workers, Queues, D1 and bindings](../cloudflare/rua-platform.md)
-- [Cloudflare operations and security](../cloudflare/operations.md)
+- [Cloudflare infrastructure and learning hub](../cloudflare/README.md)
+- [Workers, Queues, D1 and system architecture](../cloudflare/rua-platform.md)
+- [Webhook engineering](../cloudflare/webhook-engineering.md)
+- [Security and reliability](../cloudflare/security-model.md)
+- [Incident runbooks](../cloudflare/incident-runbooks.md)
+- [Architecture decisions](../cloudflare/architecture-decisions.md)
 - [Full Notion source export](../archive/raw/notion-rua-whatsapp-cloud-api-cloudflare-worker.md)
 
 ## DEWAWIBU WEB — Universal Digital Universe
@@ -22,7 +25,15 @@ RUA keeps Meta Business Agent as its primary customer responder. The Cloudflare 
 DEWAWIBU WEB is a separate portal project. The source record documents its own Cloudflare Worker, D1 database, feature catalogue, membership and Owner operations, plus outstanding security, payment, provider, and legal gates.
 
 - [Curated architecture and release overview](dewawibu-web-universal-digital-universe.md)
+- [Detailed architecture and product engineering](dewawibu-architecture-guide.md)
+- [Accounts, membership and entitlements](dewawibu-account-and-membership.md)
+- [Payments and provider integrations](dewawibu-payments-and-integrations.md)
+- [Security, privacy and release readiness](dewawibu-security-and-release.md)
 - [Full Notion source export](../archive/raw/notion-dewawibu-web-universal-digital-universe.md)
+
+## Media
+
+- [ARTIFICIAL MESSIAH WAR — ten animated media attachments](../media/README.md). The gallery links to the original X-hosted MP4 streams and retains creator attribution.
 
 ## Infrastructure boundary
 
