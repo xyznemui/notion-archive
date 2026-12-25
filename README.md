@@ -5,13 +5,14 @@
 </p>
 
 <p align="center">
-  <strong>Knowledge base · Project records · Cloudflare learning library</strong><br />
+  <strong>Knowledge base · Project records · Cloudflare learning library · Media gallery</strong><br />
   A structured public archive of selected Notion knowledge and technical documentation.
 </p>
 
 <p align="center">
   <a href="projects/README.md">Projects</a> ·
   <a href="cloudflare/README.md">Learn Cloudflare</a> ·
+  <a href="media/README.md">Animation Gallery</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="memories/README.md">Memories</a> ·
   <a href="workspace/README.md">Workspace</a> ·
@@ -29,23 +30,25 @@
 | Visibility | **Public** |
 | Default branch | `main` |
 | Snapshot date | **25 December 2026** |
-| Main topics | RUA, Cloudflare, DEWAWIBU WEB, agent context |
+| Main topics | RUA, Cloudflare, DEWAWIBU WEB, agent context, tutorials |
 
-This repository is a public documentation snapshot of selected Notion knowledge. It includes curated project guides, preserved source exports, and a learning library for developers who want to understand the architecture behind the projects.
+This repository is a public documentation snapshot of selected Notion knowledge. It includes curated project guides, preserved source exports, tutorials, practical exercises, architecture decisions, incident procedures, and a source-attributed media gallery.
 
 ## Choose your path
 
 | If you want to… | Start here |
 | --- | --- |
 | Learn Cloudflare from beginner to maintainer | [Cloudflare Learning Hub](cloudflare/README.md) |
-| Understand Workers, bindings, and HTTP lifecycle | [Workers fundamentals](cloudflare/workers-fundamentals.md) |
+| Understand Workers and Wrangler | [Workers fundamentals](cloudflare/workers-fundamentals.md) |
 | Learn Queues, retries, and idempotency | [Queues and event-driven design](cloudflare/queues-and-events.md) |
-| Learn D1, SQL, and migrations | [D1 data layer](cloudflare/d1-data-layer.md) |
-| Understand security and webhook protection | [Security model](cloudflare/security-model.md) |
-| Troubleshoot production symptoms | [Observability handbook](cloudflare/observability-and-troubleshooting.md) |
+| Learn D1, KV, Durable Objects, and R2 | [Data and storage guides](cloudflare/README.md) |
+| Understand webhook validation and Meta event handling | [Webhook engineering](cloudflare/webhook-engineering.md) |
+| Understand security and trust boundaries | [Security model](cloudflare/security-model.md) |
+| Troubleshoot and operate services | [Incident runbooks](cloudflare/incident-runbooks.md) |
 | Practice with safe exercises | [Hands-on labs](cloudflare/learning-labs.md) |
-| Review RUA's actual documented architecture | [RUA project overview](projects/rua-whatsapp-cloud-api-cloudflare-worker.md) |
-| Review DEWAWIBU WEB | [DEWAWIBU WEB overview](projects/dewawibu-web-universal-digital-universe.md) |
+| Understand project design choices | [RUA architecture decisions](cloudflare/architecture-decisions.md) |
+| Explore DEWAWIBU account and payment design | [DEWAWIBU project guides](projects/README.md) |
+| View all ten animations from the X post | [ARTIFICIAL MESSIAH WAR gallery](media/README.md) |
 | Find original Notion source records | [Source manifest](SOURCES.md) |
 
 ## Project portfolio
@@ -81,6 +84,10 @@ flowchart TD
 
 The [Cloudflare architecture guide](cloudflare/rua-platform.md) explains the components. The [learning path](cloudflare/learning-path.md) teaches the concepts in sequence.
 
+## Media gallery
+
+The [ARTIFICIAL MESSIAH WAR gallery](media/README.md) lists all ten animated media attachments from the referenced X post, with public preview images, direct playback links, and creator attribution. The animations remain hosted by X; this repository does not claim ownership or redistribute the original files.
+
 ## Archive map
 
 ```text
@@ -90,9 +97,10 @@ notion-archive/
 ├── cloudflare/             # Tutorials, architecture, and operations
 ├── docs/                   # Archive guide and maintenance
 ├── documents/              # Operating guides
+├── media/                  # Source-attributed external animation gallery
 ├── memories/               # Saved preferences and decisions
 ├── profile/                # Workspace About page
-├── projects/               # Curated project overviews
+├── projects/               # Curated project overviews and guides
 └── workspace/              # Other workspace pages and database notes
 ```
 
@@ -104,7 +112,7 @@ Runtime credentials belong in Cloudflare secret stores, not GitHub. If sensitive
 
 ## Accuracy and freshness
 
-This is a **point-in-time export**, not a live Notion-to-GitHub sync. RUA infrastructure notes are based on a 25 December 2026 snapshot. They do not guarantee the current state of Cloudflare or Meta. Check live configuration before making operational changes.
+This is a **point-in-time export**, not a live Notion-to-GitHub sync. RUA infrastructure notes are based on a 25 December 2026 snapshot; DEWAWIBU WEB notes are based on a 23 December 2026 snapshot. They do not guarantee the current state of Cloudflare or Meta. Check live configuration before making operational changes.
 
 Educational examples are intended for learning. Use synthetic data and isolated resources; never point practice exercises at production.
 
