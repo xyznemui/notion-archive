@@ -10,10 +10,23 @@ A practical learning library built around the RUA architecture. Start with the l
 | --- | --- | --- |
 | Beginner | [Learning path](learning-path.md) | A structured route from first concepts to system maintenance |
 | Beginner | [Workers fundamentals](workers-fundamentals.md) | HTTP lifecycle, bindings, environments, and deployment concepts |
-| Beginner → Intermediate | [Queues and event-driven design](queues-and-events.md) | Producers, consumers, schemas, retries, idempotency, and quarantine |
-| Intermediate | [D1 data layer](d1-data-layer.md) | SQL, schema design, migrations, indexes, transactions, and retention |
-| Intermediate | [Security model](security-model.md) | Webhook verification, Access, authorization, secrets, and privacy |
-| Intermediate → Advanced | [Observability and troubleshooting](observability-and-troubleshooting.md) | Logs, metrics, traces, health checks, incident diagnosis |
+| Beginner → Intermediate | [Queues and event-driven design](queues-and-events.md) | Producers, consumers, schemas, retries, idempotency, DLQs |
+| Intermediate | [D1 data layer](d1-data-layer.md) | SQL, schema design, migrations, indexes, transactions, retention |
+| Intermediate | [KV storage and caching](kv-storage.md) | Key design, TTL, consistency, cache-aside, deduplication limits |
+| Intermediate | [Durable Objects](durable-objects.md) | Stateful coordination, storage, alarms, migrations |
+| Intermediate | [R2 object storage](r2-object-storage.md) | File storage, private/public access, lifecycle, signed URLs |
+| Intermediate | [Service bindings](service-bindings.md) | Internal Worker calls, service contracts, failure behavior |
+| Intermediate | [Scheduled Workers](scheduled-workers.md) | Cron, bounded jobs, checkpoints, overlap safety |
+| Intermediate | [Wrangler environments](wrangler-environments.md) | Configuration, dev/staging/prod separation, secrets |
+| Intermediate → Advanced | [Webhook engineering](webhook-engineering.md) | Signature validation, event identity, request path, Meta boundaries |
+| Intermediate | [Security model](security-model.md) | Access, authorization, secrets, privacy and threat modelling |
+| Advanced | [Reliability patterns](reliability-patterns.md) | Backpressure, idempotency, retries, degradation, recovery |
+| Advanced | [Observability and troubleshooting](observability-and-troubleshooting.md) | Logs, metrics, traces, health checks, incident diagnosis |
+| Advanced | [Testing and CI](testing-and-ci.md) | Runtime tests, integration tests, CI security, release gates |
+| Advanced | [Release engineering](release-engineering.md) | Staging, traffic shift, verification, rollback |
+| Advanced | [Incident runbooks](incident-runbooks.md) | Practical diagnostic procedures for common failures |
+| Advanced | [Provider integration playbook](provider-integration-playbook.md) | Credentials, allowlists, adapter contracts, dry-run rollout |
+| Reference | [Architecture decisions](architecture-decisions.md) | Why RUA's important system boundaries exist |
 | Practical | [Hands-on labs](learning-labs.md) | Ten exercises using synthetic data and non-production resources |
 | Reference | [Glossary](glossary.md) | Cloudflare and distributed-systems vocabulary |
 
@@ -24,35 +37,36 @@ A practical learning library built around the RUA architecture. Start with the l
 - [RUA project overview](../projects/rua-whatsapp-cloud-api-cloudflare-worker.md) — broader project context.
 - [Original Notion source export](../archive/raw/notion-rua-whatsapp-cloud-api-cloudflare-worker.md) — chronological source record.
 
-## Recommended route
+## Learning route
 
 ```mermaid
 flowchart TD
-    A[Start: understand the system] --> B[Workers fundamentals]
-    B --> C[Queues and event-driven design]
-    C --> D[D1 data layer]
-    D --> E[Security model]
-    E --> F[Observability and troubleshooting]
-    F --> G[Hands-on labs]
-    G --> H[Operations and release review]
+    A[Start: understand the system] --> B[Workers and Wrangler]
+    B --> C[Storage: KV, D1, Durable Objects, R2]
+    C --> D[Queues and service communication]
+    D --> E[Webhook and security boundaries]
+    E --> F[Testing and observability]
+    F --> G[Reliability and provider integrations]
+    G --> H[Hands-on labs]
+    H --> I[Release and incident operations]
 ```
 
 ## What this library covers
 
-### Compute
-Workers receive HTTP requests, Queue batches, and scheduled events. Bindings expose controlled access to other platform resources.
+### Compute and execution
+Workers receive HTTP requests, Queue batches, and scheduled events. Bindings expose controlled access to platform resources. Wrangler configuration determines how code, bindings, compatibility settings, and environments are assembled.
 
-### Messaging
-Queues decouple a fast ingress path from background processing. Consumers must handle duplicate delivery, bounded retries, schema evolution, and poison messages.
+### Messaging and integration
+Queues decouple a fast ingress path from background processing. Consumers must handle duplicates, bounded retries, schema evolution, poison messages, and dead-letter behavior. Service bindings solve synchronous internal request/response communication.
 
-### Data
-D1 stores structured operational records. Schema migrations, indexes, transactions, retention, and data minimization are part of application design.
+### Data and files
+D1 stores relational records. KV suits read-heavy distributed key-value patterns with eventual-consistency considerations. Durable Objects coordinate state for a logical identity. R2 stores unstructured files and objects.
 
 ### Security
-Webhook signatures, Cloudflare Access, application authorization, least privilege, secret management, and privacy-safe logging protect the system's trust boundaries.
+Webhook signatures, Cloudflare Access, application authorization, least privilege, secret management, upload validation, and privacy-safe logging protect trust boundaries.
 
-### Operations
-Health checks, metrics, logs, traces, synthetic tests, release verification, and rollback planning help maintain reliability.
+### Operations and reliability
+Health checks, metrics, logs, traces, synthetic tests, release verification, backpressure, incident response, rollback, and recovery planning help maintain service quality.
 
 ## RUA resource map
 
@@ -64,6 +78,14 @@ Health checks, metrics, logs, traces, synthetic tests, release verification, and
 | Queue | `rua-support-events` | Event decoupling |
 | Queue | `rua-integration-jobs` | Asynchronous job processing |
 | D1 | `rua-support-data` | Durable sidecar records |
+| Durable Objects | `CustomerStore`, `MessageGuard` | Existing state and request protection |
+
+The resource map is a dated inventory. Do not infer current deployment state or add unrecorded R2/Cron resources to RUA.
+
+## Related public material
+
+- [DEWAWIBU WEB architecture guide](../projects/dewawibu-architecture-guide.md)
+- [All ten animations from the referenced X post](../media/README.md)
 
 ## Safety boundary
 
@@ -75,5 +97,8 @@ Do not use production credentials or customer data for tutorials. Do not deploy 
 - [Workers runtime APIs](https://developers.cloudflare.com/workers/runtime-apis/)
 - [Queues](https://developers.cloudflare.com/queues/)
 - [D1](https://developers.cloudflare.com/d1/)
+- [KV](https://developers.cloudflare.com/kv/)
+- [Durable Objects](https://developers.cloudflare.com/durable-objects/)
+- [R2](https://developers.cloudflare.com/r2/)
 - [Workers observability](https://developers.cloudflare.com/workers/observability/)
 - [Wrangler](https://developers.cloudflare.com/workers/wrangler/)
