@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="420" viewBox="0 0 1600 420" role="img" aria-labelledby="title desc">
+  <title id="title">Notion Archive — Ruang</title>
+  <desc id="desc">A private knowledge archive for project notes, memories, and documentation.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10172c"/>
+      <stop offset=".52" stop-color="#1b2850"/>
+      <stop offset="1" stop-color="#30235a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#74d5ff"/>
+      <stop offset=".5" stop-color="#9c9dff"/>
+      <stop offset="1" stop-color="#ed9cf4"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#a9a5ff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#a9a5ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#dbe5ff" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="420" rx="28" fill="url(#bg)"/>
+  <rect width="1600" height="420" rx="28" fill="url(#grid)"/>
+  <circle cx="1280" cy="80" r="350" fill="url(#glow)"/>
+  <circle cx="1410" cy="330" r="210" fill="url(#glow)"/>
+  <g fill="none" stroke="url(#accent)" stroke-width="2" opacity=".75">
+    <path d="M1040 90h210l70 70h150"/>
+    <path d="M1080 210h160l70-70h140"/>
+    <path d="M1150 320h170l55-55h145"/>
+    <circle cx="1040" cy="90" r="6" fill="#74d5ff"/>
+    <circle cx="1470" cy="160" r="6" fill="#ed9cf4"/>
+    <circle cx="1080" cy="210" r="6" fill="#9c9dff"/>
+    <circle cx="1450" cy="265" r="6" fill="#74d5ff"/>
+    <circle cx="1150" cy="320" r="6" fill="#ed9cf4"/>
+  </g>
+  <g transform="translate(95 82)">
+    <rect x="0" y="0" width="76" height="76" rx="22" fill="url(#accent)" opacity=".18" stroke="#dce6ff" stroke-opacity=".45"/>
+    <path d="M21 25h35v31H21z" rx="4" fill="none" stroke="#f4f6ff" stroke-width="3"/>
+    <path d="M28 19h35v31M28 32h21M28 40h21M28 48h13" fill="none" stroke="#f4f6ff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+    <text x="0" y="142" fill="#a9b9e7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5">RUANG  /  KNOWLEDGE SYSTEM</text>
+    <text x="0" y="220" fill="#ffffff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="64" font-weight="800" letter-spacing="-2">NOTION ARCHIVE</text>
+    <rect x="2" y="246" width="360" height="5" rx="3" fill="url(#accent)"/>
+    <text x="0" y="292" fill="#d8e1ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23">Memories · Projects · Decisions · Documentation</text>
+  </g>
+  <g transform="translate(1280 210)">
+    <circle r="112" fill="#0b1228" fill-opacity=".32" stroke="#dfe8ff" stroke-opacity=".22"/>
+    <circle r="82" fill="none" stroke="url(#accent)" stroke-width="2" stroke-dasharray="4 8"/>
+    <path d="M-44 -36h88v70h-88z" fill="#eef2ff" fill-opacity=".1" stroke="#e4eaff" stroke-width="3"/>
+    <path d="M-28 -18h56M-28 0h56M-28 18h38" stroke="#eef2ff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="56" cy="-57" r="10" fill="#74d5ff"/>
+    <circle cx="-64" cy="57" r="8" fill="#ed9cf4"/>
+  </g>
+  <text x="1500" y="386" text-anchor="end" fill="#c9d5f8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" letter-spacing="3">PRIVATE SNAPSHOT · 2026.12.25</text>
+</svg>
