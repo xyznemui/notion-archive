@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="420" viewBox="0 0 1600 420" role="img" aria-labelledby="title desc">
   <title id="title">Notion Archive — Ruang</title>
-  <desc id="desc">A private knowledge archive for project notes, memories, and documentation.</desc>
+  <desc id="desc">A public knowledge archive for project notes, memories, learning guides, and documentation.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#10172c"/>
@@ -36,12 +36,12 @@
   </g>
   <g transform="translate(95 82)">
     <rect x="0" y="0" width="76" height="76" rx="22" fill="url(#accent)" opacity=".18" stroke="#dce6ff" stroke-opacity=".45"/>
-    <path d="M21 25h35v31H21z" rx="4" fill="none" stroke="#f4f6ff" stroke-width="3"/>
+    <path d="M21 25h35v31H21z" fill="none" stroke="#f4f6ff" stroke-width="3"/>
     <path d="M28 19h35v31M28 32h21M28 40h21M28 48h13" fill="none" stroke="#f4f6ff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-    <text x="0" y="142" fill="#a9b9e7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5">RUANG  /  KNOWLEDGE SYSTEM</text>
+    <text x="0" y="142" fill="#a9b9e7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5">RUANG / KNOWLEDGE SYSTEM</text>
     <text x="0" y="220" fill="#ffffff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="64" font-weight="800" letter-spacing="-2">NOTION ARCHIVE</text>
     <rect x="2" y="246" width="360" height="5" rx="3" fill="url(#accent)"/>
-    <text x="0" y="292" fill="#d8e1ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23">Memories · Projects · Decisions · Documentation</text>
+    <text x="0" y="292" fill="#d8e1ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23">Projects · Tutorials · Decisions · Documentation</text>
   </g>
   <g transform="translate(1280 210)">
     <circle r="112" fill="#0b1228" fill-opacity=".32" stroke="#dfe8ff" stroke-opacity=".22"/>
@@ -51,5 +51,5 @@
     <circle cx="56" cy="-57" r="10" fill="#74d5ff"/>
     <circle cx="-64" cy="57" r="8" fill="#ed9cf4"/>
   </g>
-  <text x="1500" y="386" text-anchor="end" fill="#c9d5f8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" letter-spacing="3">PRIVATE SNAPSHOT · 2026.12.25</text>
+  <text x="1500" y="386" text-anchor="end" fill="#c9d5f8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" letter-spacing="3">PUBLIC KNOWLEDGE ARCHIVE · 2026.12.25</text>
 </svg>
