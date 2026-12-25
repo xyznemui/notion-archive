@@ -13,7 +13,7 @@ Membangun webhook RUA memakai WhatsApp Cloud API resmi Meta dan Cloudflare Worke
 ## Keputusan dan asumsi saat ini
 
 - Nama layanan: RUA.
-- Nomor yang direncanakan: +628133158019.
+- Nomor yang direncanakan: [REDACTED_PHONE].
 - Hosting webhook: Cloudflare Workers.
 - Nama Worker yang direncanakan: rua-wa-webhook.
 - Callback path: /webhook.
@@ -66,7 +66,7 @@ Starter code dan panduan pemasangan sudah dibuat. Belum dideploy dan belum terhu
 
 ## Keputusan arsitektur final — 2026-12-15
 
-- WhatsApp Business Agent yang sudah aktif pada nomor +628133158019 tetap menjadi AI yang menangani jawaban pelanggan.
+- WhatsApp Business Agent yang sudah aktif pada nomor [REDACTED_PHONE] tetap menjadi AI yang menangani jawaban pelanggan.
 - Cloudflare Worker <code>rua-wa-webhook</code> bertanggung jawab atas webhook Meta, verifikasi signature, deduplikasi event, pencatatan sesi pelanggan, dan pengiriman pesan teknis yang memang diperlukan.
 - Pertahankan Coexistence. Jangan menghapus registrasi WhatsApp Business atau mendaftarkan ulang nomor.
 - Cegah balasan ganda: Worker tidak boleh membuat balasan AI sendiri untuk pesan yang sudah ditangani Business Agent.
@@ -149,7 +149,7 @@ Status data: profil dicatat dari satu screenshot; katalog baru teridentifikasi s
 
 ### Koreksi dan pelengkapan data profil — 2026-12-18
 
-- Email kontak bisnis: <code>nurxyz06@gmail.com</code> (dikonfirmasi pengguna).
+- Email kontak bisnis: <code>[REDACTED_EMAIL]</code> (dikonfirmasi pengguna).
 - Nama enam item katalog: kosong/belum diisi. Jangan membuat atau menebak nama item.
 - Tautan WhatsApp yang digunakan: [https://wa.me/anurlho](https://wa.me/anurlho) (tautan yang sebelumnya diberikan dalam percakapan).
 - Enam gambar katalog tetap dicatat sebagai gambar katalog yang terlihat, tetapi nama item dibiarkan kosong.
@@ -710,7 +710,7 @@ Catatan keamanan: nilai Access Token tidak disimpan di Notion atau chat. Status 
 
 - Updated existing app <code>rua-command-center-vt3oml</code>; deployment snapshot <code>1797858416599</code>, status <code>ready</code>.
 - Added owner-only navigation section <code>WhatsApp Monitor</code> with cards for private chat count, group count, Meta Business Agent, Shiroine bot, linked-device availability, and pairing safety notice.
-- Meta Business Agent is shown as active based on the last recorded owner/project state, not as a live API-confirmed state. Shiroine on <code>628133158019</code> is shown as linked based on the owner's report, not independently verified by a device API.
+- Meta Business Agent is shown as active based on the last recorded owner/project state, not as a live API-confirmed state. Shiroine on <code>[REDACTED_PHONE]</code> is shown as linked based on the owner's report, not independently verified by a device API.
 - Private chat count, group count, and linked-device list are explicitly shown as unavailable because the connected Meta Cloud API does not expose the requested full-account metadata. No fabricated counts are shown.
 - Pairing code generation, pairing-code collection, QR capture, and session storage are deliberately not implemented. The dashboard warns not to share pairing credentials. No unofficial WhatsApp Web/Baileys session integration was added.
 - No changes to Cloudflare Worker, Meta credentials, WhatsApp registration, Coexistence, or the existing inbox forwarding configuration.
@@ -1344,14 +1344,14 @@ Referensi rilis: [https://rua-command-center-vt3oml.v2.appdeploy.ai/](https://ru
 
 - Existing app updated in place: [RUA Command Center](https://rua-command-center-vt3oml.v2.appdeploy.ai/).
 - Latest release snapshot: <code>1797910848672</code>; deployment status <code>ready</code>.
-- Added <code>WhatsApp Business Profile Studio</code> inside Messaging Studio for the business number <code>628133158019</code>.
+- Added <code>WhatsApp Business Profile Studio</code> inside Messaging Studio for the business number <code>[REDACTED_PHONE]</code>.
 - Read-only account details: Meta display phone number, verified business name, masked Phone Number ID, profile picture URL and phone quality rating (when Meta returns it).
 - Editable profile fields: About (1–139 characters), description (up to 512 characters per current Graph API v27 reference), address (256), email (128), up to two websites (256 each), and business vertical.
 - Added Indonesian profile suggestion copy, manual application to draft fields, and a seven-field profile-completeness estimate. The UI explicitly labels this as an RUA estimate, not a Meta score.
 - Added a JPEG/PNG profile-photo picker with preview; client-side crop guidance requires square images of at least 192 × 192 pixels and the upload limit is 4 MB. Server-side validation checks MIME/signature and byte limit.
 - Photo upload uses Meta Resumable Upload: create session, upload binary at offset zero, retrieve handle, then update <code>profile_picture_handle</code>. A new session/handle is created per upload; handles are not cached.
 - AppDeploy now has a secure-entry request for <code>META_APP_ID</code> (entry ID <code>95ca7e2dd054c82e1bb564a61f4495d1ba92</code>). Last checked status: <code>pending_value</code>. The profile text functions remain available; photo upload remains disabled until the owner saves the secret and it is bound to this existing app.
-- All Business Profile routes require <code>requireAuth()</code> and <code>requireRole('owner')</code>. Every read/update/photo action verifies that the connected Meta phone's normalized display number exactly equals <code>628133158019</code>; mismatched phone configuration blocks writes.
+- All Business Profile routes require <code>requireAuth()</code> and <code>requireRole('owner')</code>. Every read/update/photo action verifies that the connected Meta phone's normalized display number exactly equals <code>[REDACTED_PHONE]</code>; mismatched phone configuration blocks writes.
 - Access token and App ID remain backend-only. Profile mutations require an explicit owner click and confirmation; the feature does not send WhatsApp messages.
 - A follow-up fix normalizes Meta quality values regardless of casing and serializes non-ASCII profile text as JSON Unicode escapes before the Graph API update.
 - The panel distinguishes About/Tentang from WhatsApp Status/Story and from online/last-seen presence. No Status/Story/presence endpoint is exposed because the official Cloud API references used for the integration do not document those operations.
@@ -2050,7 +2050,7 @@ The staging source and package were extended with five operational features:
 
 ### Confirmed target identity
 
-- Customer-facing WhatsApp Business number: <code>+62 813-3158-019</code> / <code>628133158019</code>.
+- Customer-facing WhatsApp Business number: <code>+62 813-3158-019</code> / <code>[REDACTED_PHONE]</code>.
 - Meta Phone Number ID: <code>1540684405786176</code> (this is the value expected by <code>WA_PHONE_NUMBER_ID</code>; it is not the public phone number).
 - WABA ID: <code>1119302587399306</code>.
 - Target Cloudflare Worker: <code>rua-wa-webhook</code>.
@@ -2087,7 +2087,7 @@ The staging source and package were extended with five operational features:
 ### Scope and isolation
 
 - Updated only <code>rua-wa-staging</code>; production <code>rua-wa-webhook</code> was not changed.
-- Staging customer number context: <code>628133158019</code>; <code>WA_PHONE_NUMBER_ID</code> uses Meta Phone Number ID <code>1540684405786176</code>. This is staging configuration only and does not subscribe the staging Worker to production Meta webhooks.
+- Staging customer number context: <code>[REDACTED_PHONE]</code>; <code>WA_PHONE_NUMBER_ID</code> uses Meta Phone Number ID <code>1540684405786176</code>. This is staging configuration only and does not subscribe the staging Worker to production Meta webhooks.
 - Existing staging <code>CustomerStore</code> namespace was retained: <code>86c6952538a74294be3bc2c97e1acc27</code>.
 - Provisioned a separate SQLite Durable Object class <code>MessageGuard</code> and separate staging namespace <code>b8def243302d411a997a2cb0a56b74d7</code>. It does not share the production MessageGuard namespace.
 - Staging deployment now routes 100% to version 11 <code>50cc7836-13e0-4f8a-9ff0-804e9d38234c</code>; deployment id <code>229cfdf3-109f-4b9a-99f5-6d8ec0fa4297</code>.
@@ -2252,7 +2252,7 @@ The staging source and package were extended with five operational features:
 - Public <code>GET /health</code>: HTTP 200, version 6.9.1, <code>status=ok</code>, <code>observerReady=true</code>. Semua flag konfigurasi wajib terlihat true. Meta Business Agent primary responder expected=true, Worker AI replies=false, customerAutoReply=false.
 - MessageGuard 64 shards; TTL 7 hari; cleanup alarm paginated. CustomerStore idempotency dan Live Events tersedia.
 - Meta Developer Portal read-only verification: callback URL tepat <code>https://rua-wa-webhook.nurxyz06.workers.dev/webhook</code>; fields <code>messages</code>, <code>smb_message_echoes</code>, dan <code>user_preferences</code> subscribed pada v27.0. <code>message_echoes</code> dan <code>payment_events</code> tidak subscribed. Tidak ada perubahan Meta.
-- <code>/admin/preflight</code> HTTP 401 adalah perilaku yang diharapkan tanpa <code>Authorization: Bearer <RUA_ADMIN_SECRET></code>. Cloudflare Access app <code>rua-wa-webhook-admin-preflight</code> hanya mengizinkan <code>nurxyz06@gmail.com</code>; jangan tambahkan policy Everyone pada endpoint admin.
+- <code>/admin/preflight</code> HTTP 401 adalah perilaku yang diharapkan tanpa <code>Authorization: Bearer <RUA_ADMIN_SECRET></code>. Cloudflare Access app <code>rua-wa-webhook-admin-preflight</code> hanya mengizinkan <code>[REDACTED_EMAIL]</code>; jangan tambahkan policy Everyone pada endpoint admin.
 - Temuan konfigurasi: root Workers Observability masih disabled; <code>redact_query_string=false</code>; Issues disabled. Logs/invocation logs dan traces sudah enabled serta persisted.
 - Health flag <code>userPreferencesSubscriptionConfirmed=false</code> tidak sinkron dengan Meta portal yang telah diverifikasi. Patch staged menetapkan <code>META_USER_PREFERENCES_SUBSCRIBED=true</code>.
 - ZIP patch staged: <code>RUA-Worker-v6.9.1-REPAIR-PATCH-STAGED.zip</code>, SHA-256 <code>c05b3cf0eb255fbb7a858ce9f28d2ea565e52795bb7cc13ca5d3b996ef38cb96</code>. Perubahan staged hanya konfigurasi: Observability root on, query-string redaction on, Issues on; log/trace settings dipertahankan; policy flags catalog, worker consent messages, Thread Control dipin false; subscription diagnostic flag true.
@@ -2322,13 +2322,13 @@ Catatan: nomor Worker Version berubah menjadi 72, sedangkan versi aplikasi tetap
 ## RUA v6.9.3 — perbaikan autentikasi Admin dan deployment produksi — 2026-12-25
 
 - Penyebab <code>{"error":"Unauthorized"}</code>: handler admin hanya menerima <code>Authorization: Bearer &lt;RUA_ADMIN_SECRET&gt;</code>, sedangkan browser setelah login Cloudflare Access tidak otomatis mengirim header Bearer tersebut.
-- Cloudflare Access application <code>rua-wa-webhook-admin-preflight</code> diperluas menjadi <code>rua-wa-webhook.nurxyz06.workers.dev/admin*</code>. Allow policy tetap hanya untuk <code>nurxyz06@gmail.com</code>; tidak ada policy Everyone atau bypass publik.
+- Cloudflare Access application <code>rua-wa-webhook-admin-preflight</code> diperluas menjadi <code>rua-wa-webhook.nurxyz06.workers.dev/admin*</code>. Allow policy tetap hanya untuk <code>[REDACTED_EMAIL]</code>; tidak ada policy Everyone atau bypass publik.
 - Worker diperbarui ke source <b>v6.9.3</b>. Admin guard sekarang menerima Bearer secret yang valid atau memverifikasi Cloudflare Access JWT secara kriptografis (RS256, JWKS, issuer, audience, expiry/not-before, dan email allowlist). Header email biasa tidak dipercaya tanpa verifikasi JWT. Seluruh handler admin menggunakan guard asynchronous yang sama.
 - Cloudflare Worker Version #74: <code>fe157551-3343-4eab-b8c1-23d63e72bd1e</code>. Deployment produksi: <code>9e6dddbf-7de7-4f6a-a95a-c9fcc567e254</code>, 100% traffic ke Version #74.
 - Semua 22 non-secret bindings dipertahankan; seluruh binding bertipe <code>secret_text</code> diwariskan dari upload sebelumnya. CustomerStore dan MessageGuard tetap menggunakan namespace SQLite yang sama. Nilai secret tidak dibaca atau dicatat.
 - Verifikasi browser tanpa login pada <code>/admin</code>: diarahkan ke halaman login Cloudflare Access, bukan menerima JSON Unauthorized dari Worker. Login tidak disubmit dalam pengujian ini.
 - Verifikasi publik <code>/health</code>: version <code>6.9.3</code>, status <code>ok</code>, <code>observerReady=true</code>, <code>workerGeneratesAiReplies=false</code>.
-- Belum dilakukan uji end-to-end setelah login dengan JWT akun pemilik. Endpoint tetap tertutup untuk pengguna yang tidak lolos Access; setelah login sebagai <code>nurxyz06@gmail.com</code>, buka kembali <code>/admin</code> untuk verifikasi akses terautentikasi.
+- Belum dilakukan uji end-to-end setelah login dengan JWT akun pemilik. Endpoint tetap tertutup untuk pengguna yang tidak lolos Access; setelah login sebagai <code>[REDACTED_EMAIL]</code>, buka kembali <code>/admin</code> untuk verifikasi akses terautentikasi.
 - Meta Business Agent tetap responder utama. Worker tidak menghasilkan balasan AI. Tidak ada pesan WhatsApp dikirim dan tidak ada perubahan WABA, nomor, webhook, atau Coexistence.
 
 ## Sidecar architecture v1.0.0 — 2026-12-25
@@ -2386,7 +2386,7 @@ Catatan: nomor Worker Version berubah menjadi 72, sedangkan versi aplikasi tetap
 - <code>rua-integration-jobs</code>: push consumer <code>rua-integrations-worker</code>, batch size 10, max concurrency 2, max retries 5, retry delay 30 seconds, max batch wait 3 seconds.
 - Both queues retain messages for 24 hours.
 - Exactly two Queues were created. No separate DLQ queue was added; poison/failing events are quarantined in the RUA D1 store after bounded retries.
-- Cloudflare Access admin applications: <code>RUA Support Worker Admin</code> and <code>RUA Integrations Worker Admin</code>. Each protects its respective <code>/admin*</code> path and allows only <code>nurxyz06@gmail.com</code>. Preview subdomains remain disabled.
+- Cloudflare Access admin applications: <code>RUA Support Worker Admin</code> and <code>RUA Integrations Worker Admin</code>. Each protects its respective <code>/admin*</code> path and allows only <code>[REDACTED_EMAIL]</code>. Preview subdomains remain disabled.
 
 ### RUA webhook integration and production deployment
 
