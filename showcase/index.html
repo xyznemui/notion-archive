@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Ruang UI Lab — a zero-dependency interactive gallery of polished interface patterns, microinteractions, motion, and useful controls.">
+<title>Ruang UI Lab — Interactive Interface Playground</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--surface:#111a2e;--surface-2:#16223a;--surface-3:#1c2a45;--text:#f3f6ff;--muted:#99a8c4;--line:rgba(180,199,238,.13);--accent:#9b8cff;--accent-2:#67e8d1;--accent-3:#ffa8d3;--good:#7de0b5;--warn:#ffd18b;--shadow:0 24px 70px rgba(0,0,0,.28);--radius:22px;--ease:cubic-bezier(.2,.75,.25,1)}
+html[data-theme="light"]{color-scheme:light;--bg:#f2f5fb;--surface:#fff;--surface-2:#f7f8fd;--surface-3:#edf0fa;--text:#182238;--muted:#62708b;--line:rgba(37,54,92,.13);--accent:#6655dc;--accent-2:#078c7d;--accent-3:#c45492;--shadow:0 20px 55px rgba(43,57,92,.11)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden;transition:background .3s,color .3s}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+::selection{background:rgba(155,140,255,.35)}
+.progress-top{position:fixed;z-index:1000;inset:0 auto auto 0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3))}
+.shell{width:min(1240px,calc(100% - 40px));margin:auto}
+.topbar{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:760;letter-spacing:-.03em}
+.brand-mark{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b1020;font-weight:900;box-shadow:0 8px 25px rgba(130,120,255,.25)}
+.nav-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.nav-link{color:var(--muted);text-decoration:none;font-size:13px;padding:8px 10px}
+.nav-link:hover{color:var(--text)}
+.btn{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:12px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .22s var(--ease),border-color .22s,background .22s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.btn-primary{border:0;color:#0b1020;font-weight:760;background:linear-gradient(110deg,#b9adff,#75ead5);box-shadow:0 9px 30px rgba(123,225,213,.12)}
+.btn-quiet{background:transparent}
+.btn-small{font-size:12px;padding:7px 10px;border-radius:10px}
+.kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 5px;color:var(--muted);font-size:11px}
+.hero{position:relative;padding:84px 0 48px;isolation:isolate;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(8px);pointer-events:none}
+.hero:before{width:430px;height:430px;right:-80px;top:-125px;background:radial-gradient(circle,rgba(133,112,255,.22),transparent 68%);animation:float 11s ease-in-out infinite}
+.hero:after{width:360px;height:360px;left:28%;bottom:-265px;background:radial-gradient(circle,rgba(73,227,201,.16),transparent 68%);animation:float 13s ease-in-out infinite reverse}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent-2);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 5px rgba(103,232,209,.11)}
+.hero h1{max-width:850px;margin:20px 0 18px;font-size:clamp(42px,7vw,82px);line-height:.99;letter-spacing:-.065em;font-weight:820}
+.gradient-text{background:linear-gradient(100deg,#c3baff 5%,#75ead5 58%,#ffafd4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy{max-width:660px;color:var(--muted);font-size:clamp(15px,2vw,18px)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}
+.hero-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:45px;color:var(--muted);font-size:12px}
+.hero-meta strong{display:block;color:var(--text);font-size:18px;letter-spacing:-.03em}
+.hero-orbit{position:absolute;right:8%;top:78px;width:210px;height:210px;border:1px solid rgba(164,153,255,.25);border-radius:50%;pointer-events:none;animation:spin 28s linear infinite}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid rgba(106,232,210,.22);border-radius:50%;inset:23px}
+.hero-orbit:after{inset:55px;border-color:rgba(255,168,211,.2)}
+.hero-orbit span{position:absolute;top:23px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 25px var(--accent-2)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:30px 0 18px}
+.section-head h2{font-size:26px;letter-spacing:-.045em;margin:0}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:13px;border:1px solid var(--line);background:var(--surface);border-radius:17px;margin-bottom:18px}
+.search-wrap{position:relative;flex:1;min-width:220px;max-width:370px}
+.search-wrap input{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);color:var(--text);padding:11px 13px 11px 37px}
+.search-wrap span{position:absolute;left:13px;top:9px;color:var(--muted)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:1px solid transparent;background:transparent;color:var(--muted);padding:8px 11px;border-radius:10px;font-size:12px}
+.filter[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 17%,var(--surface));border-color:color-mix(in srgb,var(--accent) 35%,var(--line));color:var(--text)}
+.result-count{font-size:11px;color:var(--muted);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:70px}
+.demo-card{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(155deg,var(--surface),color-mix(in srgb,var(--surface-2) 72%,var(--bg)));box-shadow:0 10px 28px rgba(0,0,0,.07);overflow:hidden;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.demo-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));box-shadow:var(--shadow)}
+.demo-card[hidden]{display:none}
+.card-top{display:flex;align-items:center;justify-content:space-between;padding:16px 17px 0;gap:12px}
+.card-title{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:760;letter-spacing:-.02em}
+.card-no{color:var(--accent-2);font:700 10px/1 ui-monospace,monospace;letter-spacing:.08em}
+.card-tag{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 7px}
+.preview{min-height:174px;margin:14px 14px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;padding:18px;position:relative;overflow:hidden}
+.card-copy{padding:12px 17px 17px;color:var(--muted);font-size:12px;min-height:67px}
+.preview-row{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;width:100%}
+.demo-label{font-size:11px;color:var(--muted)}
+.control{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--muted)}
+.control input[type="range"]{width:92px;accent-color:var(--accent)}
+.control output{width:32px;text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+.glass-card{width:min(250px,100%);padding:18px;border:1px solid rgba(255,255,255,.28);border-radius:16px;background:rgba(142,155,211,.14);backdrop-filter:blur(16px);box-shadow:0 14px 40px rgba(5,10,30,.16);transition:all .2s}
+.glass-card strong{display:block;font-size:16px}
+.glass-card small{color:var(--muted)}
+.glass-controls{display:grid;gap:9px;width:100%}
+.glass-controls .control{justify-content:space-between}
+.spotlight-stage{width:100%;height:137px;border-radius:13px;display:grid;place-items:center;background:radial-gradient(220px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(155,140,255,.35),transparent 70%),linear-gradient(135deg,#182440,#101729);border:1px solid rgba(190,190,255,.14);color:#f6f7ff;text-align:center}
+.spotlight-stage strong{font-size:19px;letter-spacing:-.04em}
+.tilt-wrap{perspective:700px}
+.tilt-card{width:205px;padding:17px;border:1px solid rgba(167,154,255,.4);border-radius:16px;background:linear-gradient(140deg,rgba(143,124,255,.2),rgba(70,221,195,.09));box-shadow:0 14px 35px rgba(0,0,0,.15);transform-style:preserve-3d;transition:transform .13s}
+.tilt-card strong{display:block;font-size:15px;transform:translateZ(22px)}
+.tilt-card span{display:block;color:var(--muted);font-size:11px;margin-top:7px;transform:translateZ(14px)}
+.magnetic{position:relative;overflow:hidden}
+.magnetic:after{content:"";position:absolute;width:80px;height:80px;top:50%;left:50%;border-radius:50%;background:rgba(255,255,255,.18);transform:translate(-50%,-50%) scale(0);transition:transform .35s}
+.magnetic:active:after{transform:translate(-50%,-50%) scale(2.6)}
+.gradient-play{width:100%;height:130px;border-radius:13px;background:linear-gradient(120deg,#7056da,#2b9a9b,#bd6399);background-size:220% 220%;animation:gradientShift 7s ease infinite;display:grid;place-items:center;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.3);font-weight:800;letter-spacing:.08em}
+.type-line{min-height:30px;font:650 18px ui-monospace,monospace;color:var(--text)}
+.caret{display:inline-block;width:8px;height:19px;vertical-align:middle;background:var(--accent-2);margin-left:3px;animation:blink 1s steps(2) infinite}
+.tab-list{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);width:100%}
+.tab-list button{flex:1;border:0;border-radius:9px;padding:9px 6px;background:transparent;color:var(--muted);font-size:12px}
+.tab-list button[aria-selected="true"]{background:var(--surface-3);color:var(--text);box-shadow:0 3px 12px rgba(0,0,0,.12)}
+.tab-content{margin-top:12px;padding:15px;border:1px solid var(--line);border-radius:13px;width:100%;font-size:13px}
+.tab-content strong{display:block;margin-bottom:4px}
+.accordion{width:100%;display:grid;gap:7px}
+.accordion-item{border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.accordion-trigger{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:left;background:transparent;border:0;padding:11px;color:var(--text);font-size:12px}
+.accordion-panel{padding:0 11px 11px;color:var(--muted);font-size:11px}
+.toast-stack{position:fixed;z-index:700;right:20px;bottom:20px;display:grid;gap:9px;width:min(330px,calc(100vw - 40px));pointer-events:none}
+.toast{padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;animation:toastIn .28s var(--ease);font-size:12px}
+.toast b{display:block;font-size:12px}
+.toast span{color:var(--muted)}
+.modal-backdrop,.drawer-backdrop{position:fixed;inset:0;z-index:800;background:rgba(3,7,18,.65);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}
+.dialog{width:min(440px,100%);padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow);animation:popIn .25s var(--ease)}
+.dialog h3{margin:0 0 6px;letter-spacing:-.04em}
+.dialog p{color:var(--muted);font-size:13px}
+.dialog-head{display:flex;justify-content:space-between;align-items:center}
+.icon-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--text)}
+.drawer-backdrop{display:flex;justify-content:flex-end;padding:0}
+.drawer{height:100%;width:min(390px,90vw);padding:26px;background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow);animation:drawerIn .28s var(--ease)}
+.slide{width:100%;min-height:120px;display:grid;place-items:center;text-align:center;border-radius:15px;padding:20px;background:linear-gradient(130deg,rgba(143,124,255,.23),rgba(103,232,209,.1));border:1px solid var(--line)}
+.slide strong{display:block;font-size:18px}
+.slide small{color:var(--muted)}
+.carousel-controls{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.price{font-size:30px;letter-spacing:-.06em;font-weight:800}
+.price small{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0}
+.switch{position:relative;width:46px;height:26px}
+.switch input{position:absolute;opacity:0}
+.switch-ui{position:absolute;inset:0;border-radius:99px;background:var(--surface-3);border:1px solid var(--line);transition:background .2s}
+.switch-ui:after{content:"";position:absolute;width:18px;height:18px;top:3px;left:3px;background:#fff;border-radius:50%;transition:transform .2s}
+.switch input:checked+.switch-ui{background:var(--accent)}
+.switch input:checked+.switch-ui:after{transform:translateX(20px)}
+.ring{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent-2) var(--progress,68%),var(--surface-3) 0);position:relative}
+.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--surface-2)}
+.ring strong{z-index:1;font-size:22px;letter-spacing:-.04em}
+.chart{width:100%;height:116px;overflow:visible}
+.chart path{fill:none;stroke:var(--accent-2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 5px rgba(103,232,209,.28))}
+.chart .fill{stroke:none;fill:url(#chartFill);opacity:.2}
+.skeleton-box{width:100%;display:grid;gap:10px}
+.skeleton-line{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--surface-3),color-mix(in srgb,var(--surface-3) 40%,var(--accent)),var(--surface-3));background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.skeleton-line:nth-child(2){width:78%}.skeleton-line:nth-child(3){width:55%}
+.skeleton-ready{font-size:12px;color:var(--good);padding:14px;border:1px solid color-mix(in srgb,var(--good) 30%,var(--line));border-radius:12px}
+.task-list{display:grid;gap:7px;width:100%}
+.task{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line);background:var(--surface);border-radius:10px;font-size:11px}
+.task span{color:var(--muted)}
+.task-controls{display:flex;gap:4px}
+.task-controls button{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:6px;width:25px;height:25px}
+.code-box{width:100%;background:#0b1120;border:1px solid rgba(160,170,230,.2);border-radius:13px;padding:12px;color:#c7d3f3;font:11px/1.6 ui-monospace,monospace;overflow:auto}
+.code-box .accent-code{color:#8cead7}
+.form-demo{display:grid;gap:8px;width:100%}
+.form-demo label{font-size:11px;color:var(--muted)}
+.form-demo input{width:100%;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px}
+.form-status{min-height:18px;font-size:11px;color:var(--muted)}
+.form-status.good{color:var(--good)}.form-status.bad{color:#ff9caa}
+.range-wide{width:100%;accent-color:var(--accent)}
+.empty-state{grid-column:1/-1;padding:45px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 75px}
+.principle{padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--surface)}
+.principle b{display:block;margin-bottom:6px;font-size:13px}
+.principle p{color:var(--muted);font-size:12px;margin:0}
+.footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.palette-backdrop{position:fixed;inset:0;z-index:900;background:rgba(3,7,18,.62);backdrop-filter:blur(8px);display:grid;place-items:start center;padding:14vh 18px 18px}
+.palette{width:min(560px,100%);background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.palette input{width:100%;padding:17px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);outline:none}
+.palette-list{padding:8px;max-height:330px;overflow:auto}
+.palette-item{display:flex;justify-content:space-between;width:100%;padding:11px 12px;text-align:left;border:0;border-radius:10px;background:transparent;color:var(--text);font-size:13px}
+.palette-item:hover,.palette-item:focus{background:var(--surface-3)}
+.palette-item small{color:var(--muted)}
+@keyframes float{50%{transform:translate(15px,24px) scale(1.05)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes gradientShift{0%,100%{background-position:0% 40%}50%{background-position:100% 60%}}
+@keyframes blink{50%{opacity:0}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes drawerIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-orbit{right:4%;opacity:.55}}
+@media(max-width:650px){.shell{width:min(100% - 28px,1240px)}.nav{min-height:64px}.nav-link{display:none}.hero{padding:60px 0 35px}.hero h1{font-size:clamp(40px,13vw,62px)}.hero-orbit{width:130px;height:130px;right:-16px;top:43px;opacity:.35}.grid{grid-template-columns:1fr;gap:12px}.section-head{align-items:start;flex-direction:column}.toolbar{align-items:stretch}.search-wrap{max-width:none}.filters{overflow:auto;flex-wrap:nowrap}.filter{white-space:nowrap}.principles{grid-template-columns:1fr}.hero-meta{gap:17px}.preview{min-height:165px}}
+.motion-off *,html.motion-off *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="progress-top" id="scrollProgress"></div>
+<header class="topbar">
+  <div class="shell nav">
+    <a class="brand" href="#top" aria-label="Ruang UI Lab home"><span class="brand-mark">R</span><span>ruang<span style="color:var(--accent-2)">.</span>ui lab</span></a>
+    <nav class="nav-actions" aria-label="Primary navigation">
+      <a class="nav-link" href="#library">Components</a>
+      <a class="nav-link" href="#principles">Design notes</a>
+      <button class="btn btn-small btn-quiet" id="motionToggle" type="button" aria-pressed="false">Motion: on</button>
+      <button class="btn btn-small btn-quiet" id="themeToggle" type="button" aria-label="Toggle light and dark theme">◐ Theme</button>
+      <button class="btn btn-small" id="openPalette" type="button">Search <span class="kbd">⌘ K</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="shell">
+  <section class="hero">
+    <div class="hero-orbit" aria-hidden="true"><span></span></div>
+    <span class="eyebrow"><i class="pulse-dot"></i> Interactive component playground</span>
+    <h1>Interfaces should feel <span class="gradient-text">alive.</span><br>Never loud.</h1>
+    <p class="hero-copy">A hands-on collection of thoughtful interface patterns: soft motion, tactile controls, clear feedback, and practical interactions. Every demo runs right here — no sign-up, no build step, no external UI library.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#library">Explore 24 interactions <span aria-hidden="true">↘</span></a>
+      <button class="btn" id="heroToast" type="button">Try a quick interaction <span aria-hidden="true">✦</span></button>
+    </div>
+    <div class="hero-meta">
+      <div><strong>24</strong> live interactions</div>
+      <div><strong>0</strong> runtime dependencies</div>
+      <div><strong>100%</strong> responsive layout</div>
+      <div><strong>Motion-safe</strong> user controls</div>
+    </div>
+  </section>
+
+  <section id="library">
+    <div class="section-head">
+      <div><span class="eyebrow">The component collection</span><h2>Explore the interaction library</h2><p>Every card below is a working mini-demo. Change values, press buttons, and explore.</p></div>
+      <span class="result-count" id="resultCount">24 experiences</span>
+    </div>
+    <div class="toolbar">
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="demoSearch" type="search" placeholder="Search interactions…" autocomplete="off" aria-label="Search demos"></label>
+      <div class="filters" role="group" aria-label="Filter components">
+        <button class="filter" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" data-filter="motion" aria-pressed="false">Motion</button>
+        <button class="filter" data-filter="controls" aria-pressed="false">Controls</button>
+        <button class="filter" data-filter="feedback" aria-pressed="false">Feedback</button>
+        <button class="filter" data-filter="data" aria-pressed="false">Data</button>
+      </div>
+    </div>
+
+    <div class="grid" id="demoGrid">
+      <article class="demo-card" data-category="motion" data-search="glassmorphism glass blur opacity visual editor">
+        <div class="card-top"><div class="card-title"><span class="card-no">01</span> Glass surface studio</div><span class="card-tag">Motion</span></div>
+        <div class="preview" style="background:linear-gradient(135deg,#26375a,#17263d)">
+          <div class="glass-controls">
+            <div class="glass-card" id="glassPanel"><strong>Glass interface</strong><small>Adjust the surface in real time.</small></div>
+            <label class="control">Blur <input id="glassBlur" type="range" min="0" max="28" value="16"><output id="glassBlurOut">16</output></label>
+            <label class="control">Opacity <input id="glassOpacity" type="range" min="5" max="60" value="18"><output id="glassOpacityOut">18%</output></label>
+          </div>
+        </div>
+        <div class="card-copy">Live glassmorphism controls for blur and transparency. Keep contrast readable over every background.</div>
+      </article>
+
+      <article class="demo-card" data-category="motion" data-search="spotlight cursor radial pointer light">
+        <div class="card-top"><div class="card-title"><span class="card-no">02</span> Cursor spotlight</div><span class="card-tag">Motion</span></div>
+        <div class="preview"><div class="spotlight-stage" id="spotlightStage"><div><strong>Move your pointer</strong><br><span class="demo-label" style="color:#c8d2ee">The glow follows the focus.</span></div></div></div>
+        <div class="card-copy">A subtle pointer-reactive highlight, built with a single radial gradient rather than a heavy canvas effect.</div>
+      </article>
+
+      <article class="demo-card" data-category="motion" data-search="3d tilt card hover depth perspective">
+        <div class="card-top"><div class="card-title"><span class="card-no">03</span> 3D tilt card</div><span class="card-tag">Motion</span></div>
+        <div class="preview tilt-wrap" id="tiltStage">
+          <div class="tilt-card" id="tiltCard"><strong>Depth without clutter</strong><span>Move over this card to explore a restrained 3D tilt.</span><div style="margin-top:15px;font-size:10px;color:var(--accent-2)">INTERACTIVE SURFACE ↗</div></div>
+        </div>
+        <div class="card-copy">Perspective and small transforms create depth. The effect resets naturally when the pointer leaves.</div>
+      </article>
+
+      <article class="demo-card" data-category="motion controls" data-search="magnetic button hover spring">
+        <div class="card-top"><div class="card-title"><span class="card-no">04</span> Magnetic action</div><span class="card-tag">Motion</span></div>
+        <div class="preview"><button class="btn btn-primary magnetic" id="magneticButton" type="button">Move toward me <span>↗</span></button></div>
+        <div class="card-copy">A small magnetic pull adds tactility to a high-value action. It remains a normal, keyboard-accessible button.</div>
+      </article>
+
+      <article class="demo-card" data-category="motion" data-search="animated gradient background color atmosphere">
+        <div class="card-top"><div class="card-title"><span class="card-no">05</span> Living gradient</div><span class="card-tag">Motion</span></div>
+        <div class="preview" style="display:block">
+          <div class="gradient-play" id="gradientPlay">COLOR IN MOTION</div>
+          <div class="preview-row" style="margin-top:10px"><button class="btn btn-small gradient-choice" data-gradient="aurora">Aurora</button><button class="btn btn-small gradient-choice" data-gradient="sunset">Sunset</button><button class="btn btn-small gradient-choice" data-gradient="ocean">Ocean</button></div>
+        </div>
+        <div class="card-copy">Choose a palette and watch the ambient gradient transition. The content itself stays still and legible.</div>
+      </article>
+
+      <article class="demo-card" data-category="motion" data-search="typewriter text typing animation reveal">
+        <div class="card-top"><div class="card-title"><span class="card-no">06</span> Typewriter reveal</div><span class="card-tag">Motion</span></div>
+        <div class="preview" style="display:block;text-align:center">
+          <div class="demo-label">A message, revealed gradually</div>
+          <div class="type-line"><span id="typeText"></span><i class="caret" aria-hidden="true"></i></div>
+          <button class="btn btn-small" id="typeReplay" type="button">Replay message</button>
+        </div>
+        <div class="card-copy">A short, non-blocking text reveal. No critical page content is hidden behind the animation.</div>
+      </article>
+
+      <article class="demo-card" data-category="controls" data-search="tabs navigation switch panel">
+        <div class="card-top"><div class="card-title"><span class="card-no">07</span> Smart tabs</div><span class="card-tag">Controls</span></div>
+        <div class="preview" style="display:block">
+          <div class="tab-list" role="tablist" aria-label="Product information tabs">
+            <button role="tab" aria-selected="true" data-tab="overview">Overview</button><button role="tab" aria-selected="false" data-tab="details">Details</button><button role="tab" aria-selected="false" data-tab="activity">Activity</button>
+          </div>
+          <div class="tab-content" id="tabContent" role="tabpanel"><strong>Designed for clarity</strong><span>Keep related information close without overwhelming the screen.</span></div>
+        </div>
+        <div class="card-copy">Keyboard-focusable tabs switch one content panel and communicate their selected state accessibly.</div>
+      </article>
+
+      <article class="demo-card" data-category="controls" data-search="accordion faq expand collapse">
+        <div class="card-top"><div class="card-title"><span class="card-no">08</span> Compact accordion</div><span class="card-tag">Controls</span></div>
+        <div class="preview">
+          <div class="accordion">
+            <div class="accordion-item"><button class="accordion-trigger" aria-expanded="true">Why use motion? <span>−</span></button><div class="accordion-panel">To show state changes and give useful feedback — not to slow the user down.</div></div>
+            <div class="accordion-item"><button class="accordion-trigger" aria-expanded="false">Does it work on mobile? <span>＋</span></button><div class="accordion-panel" hidden>Yes. The controls use native buttons and flexible layouts.</div></div>
+          </div>
+        </div>
+        <div class="card-copy">Disclosure panels make dense content easier to scan while keeping controls simple.</div>
+      </article>
+
+      <article class="demo-card" data-category="feedback" data-search="toast notification success alert">
+        <div class="card-top"><div class="card-title"><span class="card-no">09</span> Toast notifications</div><span class="card-tag">Feedback</span></div>
+        <div class="preview"><div class="preview-row"><button class="btn btn-primary toast-trigger" data-toast="success">Success toast</button><button class="btn toast-trigger" data-toast="info">Info toast</button></div></div>
+        <div class="card-copy">Non-blocking notifications announce a result and disappear automatically. Toasts are also exposed through a live region.</div>
+      </article>
+
+      <article class="demo-card" data-category="feedback" data-search="modal dialog confirmation overlay">
+        <div class="card-top"><div class="card-title"><span class="card-no">10</span> Focus modal</div><span class="card-tag">Feedback</span></div>
+        <div class="preview"><button class="btn btn-primary" id="openModal" type="button">Open modal ↗</button></div>
+        <div class="card-copy">A focused dialog with a close action, Escape support, backdrop dismissal, and focus restoration.</div>
+      </article>
+
+      <article class="demo-card" data-category="controls" data-search="drawer side panel navigation">
+        <div class="card-top"><div class="card-title"><span class="card-no">11</span> Side drawer</div><span class="card-tag">Controls</span></div>
+        <div class="preview"><button class="btn" id="openDrawer" type="button">Open side panel ↗</button></div>
+        <div class="card-copy">A slide-in panel for secondary navigation, detail views, or filters without changing the current page.</div>
+      </article>
+
+      <article class="demo-card" data-category="motion controls" data-search="carousel slider swipe cards">
+        <div class="card-top"><div class="card-title"><span class="card-no">12</span> Swipeable carousel</div><span class="card-tag">Motion</span></div>
+        <div class="preview" style="display:block">
+          <div class="slide" id="carouselSlide"><div><strong>01 / Discover</strong><small>Explore a focused idea.</small></div></div>
+          <div class="carousel-controls"><button class="btn btn-small" id="carouselPrev" aria-label="Previous slide">←</button><span class="demo-label" id="carouselCount">1 / 3</span><button class="btn btn-small" id="carouselNext" aria-label="Next slide">→</button></div>
+        </div>
+        <div class="card-copy">Simple carousel controls with clear slide count and no autoplay that steals attention.</div>
+      </article>
+
+      <article class="demo-card" data-category="data controls" data-search="pricing toggle monthly yearly billing">
+        <div class="card-top"><div class="card-title"><span class="card-no">13</span> Pricing switch</div><span class="card-tag">Data</span></div>
+        <div class="preview" style="display:block;text-align:center">
+          <div class="preview-row"><span class="demo-label">Monthly</span><label class="switch"><input type="checkbox" id="billingToggle" aria-label="Switch to annual billing"><span class="switch-ui"></span></label><span class="demo-label">Annual</span></div>
+          <div class="price" id="priceValue" style="margin-top:9px">$18 <small>/ month</small></div>
+          <div class="demo-label" id="priceNote">Flexible monthly plan</div>
+        </div>
+        <div class="card-copy">A billing-period switch updates a clearly labelled price and the supporting explanation together.</div>
+      </article>
+
+      <article class="demo-card" data-category="data controls" data-search="progress ring circular percentage range">
+        <div class="card-top"><div class="card-title"><span class="card-no">14</span> Progress ring</div><span class="card-tag">Data</span></div>
+        <div class="preview" style="display:block">
+          <div class="preview-row"><div class="ring" id="progressRing" style="--progress:68%"><strong id="progressValue">68%</strong></div></div>
+          <label class="control" style="justify-content:center;margin-top:10px">Adjust progress <input class="range-wide" id="progressSlider" type="range" min="0" max="100" value="68" style="max-width:160px"></label>
+        </div>
+        <div class="card-copy">A circular progress visual stays connected to its numeric value and has a directly adjustable input.</div>
+      </article>
+
+      <article class="demo-card" data-category="data" data-search="chart analytics data visualization period">
+        <div class="card-top"><div class="card-title"><span class="card-no">15</span> Mini analytics chart</div><span class="card-tag">Data</span></div>
+        <div class="preview" style="display:block">
+          <div class="preview-row" style="justify-content:space-between"><strong style="font-size:13px">Engagement</strong><div><button class="btn btn-small chart-period" data-period="7">7D</button><button class="btn btn-small chart-period" data-period="30">30D</button><button class="btn btn-small chart-period" data-period="90">90D</button></div></div>
+          <svg class="chart" viewBox="0 0 300 100" role="img" aria-label="Illustrative engagement trend"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67e8d1"/><stop offset="1" stop-color="#67e8d1" stop-opacity="0"/></linearGradient></defs><path class="fill" id="chartArea" d="M0,80 L30,70 60,76 90,45 120,55 150,34 180,45 210,24 240,32 270,10 300,20 L300,100 L0,100 Z"></path><path id="chartLine" d="M0,80 L30,70 60,76 90,45 120,55 150,34 180,45 210,24 240,32 270,10 300,20"></path></svg>
+          <div class="demo-label" id="chartCaption">Last 7 days · Sample data</div>
+        </div>
+        <div class="card-copy">A lightweight SVG trend with selectable ranges. Values are illustrative and not connected to a backend.</div>
+      </article>
+
+      <article class="demo-card" data-category="feedback motion" data-search="skeleton loading shimmer placeholder">
+        <div class="card-top"><div class="card-title"><span class="card-no">16</span> Skeleton loading</div><span class="card-tag">Feedback</span></div>
+        <div class="preview" style="display:block">
+          <div id="skeletonContent" class="skeleton-box"><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div></div>
+          <button class="btn btn-small" id="skeletonToggle" type="button" style="margin-top:14px">Load content</button>
+        </div>
+        <div class="card-copy">A placeholder communicates loading progress while preserving the layout and reducing visual jumps.</div>
+      </article>
+
+      <article class="demo-card" data-category="controls" data-search="reorder sortable task list up down">
+        <div class="card-top"><div class="card-title"><span class="card-no">17</span> Reorderable list</div><span class="card-tag">Controls</span></div>
+        <div class="preview">
+          <div class="task-list" id="taskList">
+            <div class="task"><b>01 · Research</b><div class="task-controls"><button aria-label="Move Research up">↑</button><button aria-label="Move Research down">↓</button></div></div>
+            <div class="task"><b>02 · Prototype</b><div class="task-controls"><button aria-label="Move Prototype up">↑</button><button aria-label="Move Prototype down">↓</button></div></div>
+            <div class="task"><b>03 · Review</b><div class="task-controls"><button aria-label="Move Review up">↑</button><button aria-label="Move Review down">↓</button></div></div>
+          </div>
+        </div>
+        <div class="card-copy">Move items with explicit buttons. This pattern works with touch, keyboard, and assistive technology.</div>
+      </article>
+
+      <article class="demo-card" data-category="feedback controls" data-search="copy clipboard code snippet">
+        <div class="card-top"><div class="card-title"><span class="card-no">18</span> Copy-ready snippet</div><span class="card-tag">Feedback</span></div>
+        <div class="preview" style="display:block">
+          <div class="code-box"><span class="accent-code">.button</span> {<br>&nbsp; transition: transform .2s ease;<br>&nbsp; border-radius: 12px;<br>}</div>
+          <div class="preview-row" style="justify-content:flex-end;margin-top:9px"><button class="btn btn-small" id="copySnippet" type="button">Copy snippet</button></div>
+        </div>
+        <div class="card-copy">One-click clipboard interaction with an accessible confirmation. The visible code is safe to reuse.</div>
+      </article>
+
+      <article class="demo-card" data-category="controls feedback" data-search="form validation email input">
+        <div class="card-top"><div class="card-title"><span class="card-no">19</span> Inline form validation</div><span class="card-tag">Controls</span></div>
+        <div class="preview">
+          <form class="form-demo" id="emailForm" novalidate>
+            <label for="emailInput">Email address</label>
+            <input id="emailInput" type="email" placeholder="you@example.com" autocomplete="email">
+            <div class="form-status" id="emailStatus" aria-live="polite">Enter an email to validate.</div>
+            <button class="btn btn-primary btn-small" type="submit">Validate address</button>
+          </form>
+        </div>
+        <div class="card-copy">Validation appears near the field and explains what is needed. No data is sent anywhere.</div>
+      </article>
+
+      <article class="demo-card" data-category="data feedback" data-search="counter metrics number ticker analytics">
+        <div class="card-top"><div class="card-title"><span class="card-no">20</span> Animated metrics</div><span class="card-tag">Data</span></div>
+        <div class="preview" style="display:block;text-align:center">
+          <div class="preview-row">
+            <div><strong style="font-size:27px;letter-spacing:-.05em" id="counterOne">1,240</strong><div class="demo-label">Sessions</div></div>
+            <div style="width:1px;height:45px;background:var(--line)"></div>
+            <div><strong style="font-size:27px;letter-spacing:-.05em" id="counterTwo">87%</strong><div class="demo-label">Retention</div></div>
+          </div>
+          <button class="btn btn-small" id="counterAnimate" style="margin-top:12px">Animate values</button>
+        </div>
+        <div class="card-copy">Numbers move only when triggered and settle on a readable, exact final value.</div>
+      </article>
+
+      <article class="demo-card" data-category="motion" data-search="ripple button press feedback">
+        <div class="card-top"><div class="card-title"><span class="card-no">21</span> Ripple interaction</div><span class="card-tag">Motion</span></div>
+        <div class="preview"><button class="btn btn-primary magnetic" id="rippleButton" type="button">Press for ripple</button></div>
+        <div class="card-copy">A small surface ripple confirms the press without masking the button label.</div>
+      </article>
+
+      <article class="demo-card" data-category="controls feedback" data-search="notification preference toggle settings">
+        <div class="card-top"><div class="card-title"><span class="card-no">22</span> Preference switch</div><span class="card-tag">Controls</span></div>
+        <div class="preview" style="display:block">
+          <div class="preview-row" style="justify-content:space-between"><div><strong style="font-size:13px">Product updates</strong><div class="demo-label">Receive occasional release notes</div></div><label class="switch"><input type="checkbox" id="notifyToggle" checked aria-label="Enable product updates"><span class="switch-ui"></span></label></div>
+          <div class="demo-label" id="notifyStatus" style="margin-top:16px">Notifications are enabled.</div>
+        </div>
+        <div class="card-copy">The switch represents a preference and always displays its current state in text.</div>
+      </article>
+
+      <article class="demo-card" data-category="motion controls" data-search="color palette picker gradient theme">
+        <div class="card-top"><div class="card-title"><span class="card-no">23</span> Accent color picker</div><span class="card-tag">Controls</span></div>
+        <div class="preview" style="display:block">
+          <div class="preview-row">
+            <button class="btn btn-small color-choice" data-color="#9b8cff" aria-label="Violet accent">Violet</button>
+            <button class="btn btn-small color-choice" data-color="#67e8d1" aria-label="Mint accent">Mint</button>
+            <button class="btn btn-small color-choice" data-color="#ff9fcf" aria-label="Pink accent">Rose</button>
+            <button class="btn btn-small color-choice" data-color="#ffc46b" aria-label="Amber accent">Amber</button>
+          </div>
+          <div class="preview-row" style="margin-top:15px"><span class="pulse-dot"></span><span style="font-size:12px;color:var(--accent-2)">Design tokens update live</span></div>
+        </div>
+        <div class="card-copy">A tiny theme-token playground demonstrates how a single accent variable can unify an interface.</div>
+      </article>
+
+      <article class="demo-card" data-category="navigation controls" data-search="command palette keyboard shortcut search">
+        <div class="card-top"><div class="card-title"><span class="card-no">24</span> Command palette</div><span class="card-tag">Navigation</span></div>
+        <div class="preview" style="display:block;text-align:center">
+          <div style="font-size:27px;color:var(--accent)">⌘ K</div>
+          <strong style="font-size:14px">Find anything, fast.</strong>
+          <p class="demo-label">Press Ctrl / ⌘ + K from anywhere.</p>
+          <button class="btn btn-small" id="paletteDemo" type="button">Open command palette</button>
+        </div>
+        <div class="card-copy">Keyboard-first navigation lets users jump to demos and page sections without hunting through menus.</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="principles">
+    <div class="section-head"><div><span class="eyebrow">Craft, not clutter</span><h2>How these patterns are designed</h2><p>Motion should improve feedback, orientation, and confidence — never become a barrier.</p></div></div>
+    <div class="principles">
+      <div class="principle"><b>01 / Motion with purpose</b><p>Prefer small transform and opacity changes. Avoid long entrance sequences, scroll hijacking, and endless motion without a reason.</p></div>
+      <div class="principle"><b>02 / Accessible by default</b><p>Use semantic buttons, visible focus, labelled controls, live status messages, and support for reduced-motion preferences.</p></div>
+      <div class="principle"><b>03 / Fast and self-contained</b><p>No framework, no remote assets, and no runtime dependencies. Keep interactions bounded and responsive on small screens.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="shell footer-inner"><div><strong style="color:var(--text)">ruang.ui lab</strong><br>Interactive interface patterns for learning and prototyping.</div><div>Built with HTML, CSS and vanilla JavaScript · No external assets<br><a href="../README.md">Back to Notion Archive</a> · <a href="README.md">Showcase documentation</a></div></div></footer>
+
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <div class="dialog-head"><h3 id="modalTitle">A focused decision</h3><button class="icon-btn close-modal" aria-label="Close dialog">×</button></div>
+    <p>This modal is a place for one clear decision, a short explanation, and an explicit next step.</p>
+    <div class="preview-row" style="justify-content:flex-end"><button class="btn close-modal" type="button">Cancel</button><button class="btn btn-primary close-modal" type="button">Got it</button></div>
+  </section>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
+    <div class="dialog-head"><h3 id="drawerTitle">Quick settings</h3><button class="icon-btn" id="closeDrawer" aria-label="Close side panel">×</button></div>
+    <p style="color:var(--muted);font-size:13px">A drawer keeps secondary controls close while preserving page context.</p>
+    <div class="principle" style="margin-top:24px"><b>Motion preference</b><p>Turn movement down whenever you prefer a calmer experience.</p><button class="btn btn-small" id="drawerMotion" style="margin-top:12px">Toggle motion</button></div>
+    <div class="principle" style="margin-top:12px"><b>Theme</b><p>Switch between dark and light surfaces.</p><button class="btn btn-small" id="drawerTheme" style="margin-top:12px">Toggle theme</button></div>
+  </aside>
+</div>
+<div class="palette-backdrop" id="paletteBackdrop" hidden>
+  <section class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <input id="paletteInput" type="search" placeholder="Type a command or demo name…" autocomplete="off">
+    <div class="palette-list" id="paletteList">
+      <button class="palette-item" data-target="#library">Browse component library <small>Go to section</small></button>
+      <button class="palette-item" data-target="#principles">Read design principles <small>Go to section</small></button>
+      <button class="palette-item" data-action="theme">Toggle theme <small>Appearance</small></button>
+      <button class="palette-item" data-action="motion">Toggle motion <small>Accessibility</small></button>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const $ = (selector,root=document) => root.querySelector(selector);
+  const $$ = (selector,root=document) => Array.from(root.querySelectorAll(selector));
+  const root = document.documentElement;
+  const reducedBySystem = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let motionOff = reducedBySystem;
+  let activeFilter = "all";
+
+  function setMotion(off){
+    motionOff = !!off;
+    root.classList.toggle("motion-off",motionOff);
+    const button = $("#motionToggle");
+    button.textContent = motionOff ? "Motion: reduced" : "Motion: on";
+    button.setAttribute("aria-pressed",String(motionOff));
+    try{localStorage.setItem("ruang-ui-motion",motionOff?"off":"on");}catch(e){}
+  }
+  try{
+    const savedMotion=localStorage.getItem("ruang-ui-motion");
+    if(savedMotion) motionOff=savedMotion==="off";
+  }catch(e){}
+  setMotion(motionOff);
+
+  function setTheme(theme){
+    root.dataset.theme=theme;
+    $("#themeToggle").textContent=theme==="dark"?"◐ Theme: dark":"◑ Theme: light";
+    try{localStorage.setItem("ruang-ui-theme",theme);}catch(e){}
+  }
+  try{setTheme(localStorage.getItem("ruang-ui-theme")||"dark");}catch(e){setTheme("dark");}
+  $("#themeToggle").addEventListener("click",()=>setTheme(root.dataset.theme==="dark"?"light":"dark"));
+  $("#drawerTheme").addEventListener("click",()=>setTheme(root.dataset.theme==="dark"?"light":"dark"));
+  $("#motionToggle").addEventListener("click",()=>setMotion(!motionOff));
+  $("#drawerMotion").addEventListener("click",()=>setMotion(!motionOff));
+
+  window.addEventListener("scroll",()=>{
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    $("#scrollProgress").style.width=(max>0?(window.scrollY/max)*100:0)+"%";
+  },{passive:true});
+
+  const search=$("#demoSearch");
+  const cards=$$(".demo-card");
+  const count=$("#resultCount");
+  function applyFilters(){
+    const q=search.value.trim().toLowerCase();
+    let visible=0;
+    cards.forEach(card=>{
+      const category=card.dataset.category||"";
+      const text=(card.dataset.search+" "+card.textContent).toLowerCase();
+      const show=(activeFilter==="all"||category.split(" ").includes(activeFilter))&&(!q||text.includes(q));
+      card.hidden=!show;
+      if(show)visible++;
+    });
+    count.textContent=visible+" / "+cards.length+" experiences";
+    let empty=$("#emptySearch");
+    if(!visible&&!empty){
+      empty=document.createElement("div");empty.id="emptySearch";empty.className="empty-state";empty.textContent="No matching interaction. Try another keyword or category.";
+      $("#demoGrid").appendChild(empty);
+    }else if(visible&&empty)empty.remove();
+  }
+  search.addEventListener("input",applyFilters);
+  $$(".filter").forEach(button=>button.addEventListener("click",()=>{
+    activeFilter=button.dataset.filter;
+    $$(".filter").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+    applyFilters();
+  }));
+
+  $("#glassBlur").addEventListener("input",e=>{
+    $("#glassPanel").style.backdropFilter="blur("+e.target.value+"px)";
+    $("#glassBlurOut").textContent=e.target.value;
+  });
+  $("#glassOpacity").addEventListener("input",e=>{
+    $("#glassPanel").style.background="rgba(142,155,211,"+(Number(e.target.value)/100)+")";
+    $("#glassOpacityOut").textContent=e.target.value+"%";
+  });
+
+  const spotlight=$("#spotlightStage");
+  spotlight.addEventListener("pointermove",e=>{
+    const r=spotlight.getBoundingClientRect();
+    spotlight.style.setProperty("--spot-x",(e.clientX-r.left)+"px");
+    spotlight.style.setProperty("--spot-y",(e.clientY-r.top)+"px");
+  });
+  spotlight.addEventListener("pointerleave",()=>{
+    spotlight.style.setProperty("--spot-x","50%");
+    spotlight.style.setProperty("--spot-y","50%");
+  });
+
+  const tiltStage=$("#tiltStage"),tiltCard=$("#tiltCard");
+  tiltStage.addEventListener("pointermove",e=>{
+    if(motionOff)return;
+    const r=tiltStage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    tiltCard.style.transform="rotateX("+(-y*10)+"deg) rotateY("+(x*12)+"deg)";
+  });
+  tiltStage.addEventListener("pointerleave",()=>{tiltCard.style.transform="rotateX(0) rotateY(0)";});
+
+  const magnetic=$("#magneticButton");
+  magnetic.addEventListener("pointermove",e=>{
+    if(motionOff)return;
+    const r=magnetic.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+    magnetic.style.transform="translate("+(x*.12)+"px,"+(y*.18)+"px)";
+  });
+  magnetic.addEventListener("pointerleave",()=>{magnetic.style.transform="translate(0,0)";});
+  $("#rippleButton").addEventListener("click",()=>showToast("Button pressed","Ripple interaction completed.","success"));
+
+  const gradients={
+    aurora:"linear-gradient(120deg,#7056da,#2b9a9b,#bd6399)",
+    sunset:"linear-gradient(120deg,#f28b72,#b55ca1,#5c59b7)",
+    ocean:"linear-gradient(120deg,#176c91,#27a99f,#5a68c4)"
+  };
+  $$(".gradient-choice").forEach(b=>b.addEventListener("click",()=>{
+    $("#gradientPlay").style.backgroundImage=gradients[b.dataset.gradient];
+    showToast("Palette changed","Applied the "+b.dataset.gradient+" gradient.","info");
+  }));
+
+  const phrase="Make every interaction meaningful.";
+  let typeTimer=null,typeIndex=0;
+  function replayType(){
+    clearInterval(typeTimer);typeIndex=0;$("#typeText").textContent="";
+    if(motionOff){$("#typeText").textContent=phrase;return;}
+    typeTimer=setInterval(()=>{
+      $("#typeText").textContent=phrase.slice(0,typeIndex++);
+      if(typeIndex>phrase.length)clearInterval(typeTimer);
+    },45);
+  }
+  $("#typeReplay").addEventListener("click",replayType);
+  replayType();
+
+  const tabCopy={
+    overview:["Designed for clarity","Keep related information close without overwhelming the screen."],
+    details:["Built from useful patterns","Use clear labels, small states, and predictable interactions."],
+    activity:["Feedback stays visible","Show the result of an action at the place users expect it."]
+  };
+  $$(".tab-list [role=tab]").forEach(tab=>tab.addEventListener("click",()=>{
+    $$(".tab-list [role=tab]").forEach(t=>t.setAttribute("aria-selected",String(t===tab)));
+    const data=tabCopy[tab.dataset.tab];
+    $("#tabContent").innerHTML="<strong></strong><span></span>";
+    $("strong",$("#tabContent")).textContent=data[0];
+    $("span",$("#tabContent")).textContent=data[1];
+  }));
+
+  $$(".accordion-trigger").forEach(button=>button.addEventListener("click",()=>{
+    const panel=button.nextElementSibling,open=button.getAttribute("aria-expanded")==="true";
+    button.setAttribute("aria-expanded",String(!open));
+    panel.hidden=open;
+    $("span",button).textContent=open?"＋":"−";
+  }));
+
+  function showToast(title,message,type){
+    const item=document.createElement("div");item.className="toast";
+    const dot=document.createElement("span");dot.textContent=type==="success"?"✓":type==="error"?"!":"i";
+    dot.style.color=type==="success"?"var(--good)":type==="error"?"#ff9caa":"var(--accent-2)";
+    const text=document.createElement("div"),strong=document.createElement("b"),small=document.createElement("span");
+    strong.textContent=title;small.textContent=message;text.append(strong,small);item.append(dot,text);$("#toastStack").appendChild(item);
+    window.setTimeout(()=>{item.style.opacity="0";item.style.transform="translateY(10px)";window.setTimeout(()=>item.remove(),220);},3200);
+  }
+  $$(".toast-trigger").forEach(button=>button.addEventListener("click",()=>{
+    const success=button.dataset.toast==="success";
+    showToast(success?"Changes saved":"New information",success?"Your preference has been updated.":"This is a non-blocking status message.",success?"success":"info");
+  }));
+  $("#heroToast").addEventListener("click",()=>showToast("Welcome to Ruang UI Lab","All demos are local and ready to explore.","success"));
+
+  let previousFocus=null;
+  const modal=$("#modalBackdrop");
+  function openModal(){
+    previousFocus=document.activeElement;modal.hidden=false;$(".dialog",modal).focus();$(".close-modal",modal).focus();
+  }
+  function closeModal(){modal.hidden=true;if(previousFocus)previousFocus.focus();}
+  $("#openModal").addEventListener("click",openModal);
+  $$(".close-modal").forEach(b=>b.addEventListener("click",closeModal));
+  modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+
+  const drawer=$("#drawerBackdrop");
+  function openDrawer(){previousFocus=document.activeElement;drawer.hidden=false;$("#closeDrawer").focus();}
+  function closeDrawer(){drawer.hidden=true;if(previousFocus)previousFocus.focus();}
+  $("#openDrawer").addEventListener("click",openDrawer);
+  $("#closeDrawer").addEventListener("click",closeDrawer);
+  drawer.addEventListener("click",e=>{if(e.target===drawer)closeDrawer();});
+
+  const slides=[
+    ["01 / Discover","Explore one clear idea at a time."],
+    ["02 / Compose","Combine components into a useful flow."],
+    ["03 / Launch","Make the next action unmistakable."]
+  ];
+  let slideIndex=0;
+  function renderSlide(){
+    const s=slides[slideIndex],box=$("#carouselSlide");
+    box.innerHTML="<div><strong></strong><small></small></div>";
+    $("strong",box).textContent=s[0];$("small",box).textContent=s[1];
+    $("#carouselCount").textContent=(slideIndex+1)+" / "+slides.length;
+  }
+  $("#carouselPrev").addEventListener("click",()=>{slideIndex=(slideIndex+slides.length-1)%slides.length;renderSlide();});
+  $("#carouselNext").addEventListener("click",()=>{slideIndex=(slideIndex+1)%slides.length;renderSlide();});
+
+  $("#billingToggle").addEventListener("change",e=>{
+    const annual=e.target.checked;
+    $("#priceValue").innerHTML=annual?"$14 <small>/ month</small>":"$18 <small>/ month</small>";
+    $("#priceNote").textContent=annual?"Billed annually · illustrative 22% saving":"Flexible monthly plan";
+  });
+
+  $("#progressSlider").addEventListener("input",e=>{
+    const value=Number(e.target.value);
+    $("#progressRing").style.setProperty("--progress",value+"%");
+    $("#progressValue").textContent=value+"%";
+  });
+
+  const chartData={
+    "7":["M0,80 L30,70 60,76 90,45 120,55 150,34 180,45 210,24 240,32 270,10 300,20","Last 7 days · Sample data"],
+    "30":["M0,72 L30,62 60,75 90,56 120,59 150,30 180,43 210,35 240,18 270,27 300,12","Last 30 days · Sample data"],
+    "90":["M0,86 L30,75 60,68 90,72 120,50 150,58 180,31 210,39 240,25 270,18 300,8","Last 90 days · Sample data"]
+  };
+  function setChart(period){
+    const path=chartData[period][0];
+    $("#chartLine").setAttribute("d",path);
+    $("#chartArea").setAttribute("d",path+" L300,100 L0,100 Z");
+    $("#chartCaption").textContent=chartData[period][1];
+    $$(".chart-period").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.period===period)));
+  }
+  $$(".chart-period").forEach(b=>b.addEventListener("click",()=>setChart(b.dataset.period)));
+  setChart("7");
+
+  let skeletonLoaded=false;
+  $("#skeletonToggle").addEventListener("click",()=>{
+    skeletonLoaded=!skeletonLoaded;
+    $("#skeletonContent").className=skeletonLoaded?"skeleton-ready":"skeleton-box";
+    $("#skeletonContent").textContent=skeletonLoaded?"✓ The content is ready to read.":"";
+    if(!skeletonLoaded){
+      $("#skeletonContent").innerHTML='<div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div>';
+    }
+    $("#skeletonToggle").textContent=skeletonLoaded?"Show loading state":"Load content";
+  });
+
+  function refreshTasks(){
+    $$(".task",$("#taskList")).forEach((task,index)=>{
+      const label=$("b",task).textContent.split("·").slice(1).join("·").trim();
+      $("b",task).textContent=String(index+1).padStart(2,"0")+" · "+label;
+      const buttons=$$(".task-controls button",task);
+      buttons[0].disabled=index===0;buttons[1].disabled=index===$$(".task",$("#taskList")).length-1;
+    });
+  }
+  $$(".task-controls button",$("#taskList")).forEach(button=>button.addEventListener("click",()=>{
+    const task=button.closest(".task"),up=button.textContent.trim()==="↑";
+    const sibling=up?task.previousElementSibling:task.nextElementSibling;
+    if(!sibling)return;
+    if(up)task.parentNode.insertBefore(task,sibling);else task.parentNode.insertBefore(sibling,task);
+    refreshTasks();
+  }));
+  refreshTasks();
+
+  $("#copySnippet").addEventListener("click",async()=>{
+    const snippet=".button {\\n  transition: transform .2s ease;\\n  border-radius: 12px;\\n}";
+    try{
+      await navigator.clipboard.writeText(snippet);
+      $("#copySnippet").textContent="Copied ✓";
+      showToast("Copied to clipboard","The CSS snippet is ready to paste.","success");
+    }catch(e){
+      const area=document.createElement("textarea");area.value=snippet;document.body.appendChild(area);area.select();
+      let ok=false;try{ok=document.execCommand("copy");}catch(err){}
+      area.remove();$("#copySnippet").textContent=ok?"Copied ✓":"Select manually";
+      showToast(ok?"Copied":"Clipboard unavailable",ok?"Snippet copied.":"Your browser blocked clipboard access.","info");
+    }
+    setTimeout(()=>$("#copySnippet").textContent="Copy snippet",1800);
+  });
+
+  $("#emailForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const value=$("#emailInput").value.trim(),status=$("#emailStatus");
+    const valid=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);
+    status.className="form-status "+(valid?"good":"bad");
+    status.textContent=valid?"Looks good — format is valid.":"Enter a valid email address, such as name@example.com.";
+  });
+
+  $("#counterAnimate").addEventListener("click",()=>{
+    const a=$("#counterOne"),b=$("#counterTwo"),start=performance.now(),duration=850;
+    const fromA=Number(a.textContent.replace(/,/g,"")),fromB=parseInt(b.textContent,10);
+    function frame(now){
+      const p=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-p,3);
+      a.textContent=Math.round(fromA+(1840-fromA)*ease).toLocaleString("en-US");
+      b.textContent=Math.round(fromB+(94-fromB)*ease)+"%";
+      if(p<1)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+
+  $("#notifyToggle").addEventListener("change",e=>{
+    $("#notifyStatus").textContent=e.target.checked?"Notifications are enabled.":"Notifications are paused.";
+    showToast("Preference updated",e.target.checked?"Product updates are on.":"Product updates are off.","success");
+  });
+
+  $$(".color-choice").forEach(button=>button.addEventListener("click",()=>{
+    root.style.setProperty("--accent",button.dataset.color);
+    showToast("Accent updated","Applied a new interface accent.","success");
+  }));
+
+  const palette=$("#paletteBackdrop"),paletteInput=$("#paletteInput");
+  function openPalette(){palette.hidden=false;paletteInput.value="";filterPalette("");paletteInput.focus();}
+  function closePalette(){palette.hidden=true;}
+  function filterPalette(value){
+    const q=value.toLowerCase();
+    $$(".palette-item",$("#paletteList")).forEach(item=>item.hidden=!item.textContent.toLowerCase().includes(q));
+  }
+  $("#openPalette").addEventListener("click",openPalette);
+  $("#paletteDemo").addEventListener("click",openPalette);
+  paletteInput.addEventListener("input",e=>filterPalette(e.target.value));
+  palette.addEventListener("click",e=>{
+    if(e.target===palette)closePalette();
+    const item=e.target.closest(".palette-item");
+    if(!item)return;
+    const target=item.dataset.target,action=item.dataset.action;
+    closePalette();
+    if(target)document.querySelector(target).scrollIntoView({behavior:motionOff?"auto":"smooth"});
+    if(action==="theme")setTheme(root.dataset.theme==="dark"?"light":"dark");
+    if(action==="motion")setMotion(!motionOff);
+  });
+  document.addEventListener("keydown",e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette();}
+    if(e.key==="Escape"){
+      if(!palette.hidden)closePalette();
+      if(!modal.hidden)closeModal();
+      if(!drawer.hidden)closeDrawer();
+    }
+  });
+
+  applyFilters();
+})();
+</script>
+</body>
+</html>
