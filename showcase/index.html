@@ -758,7 +758,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   $("#emailForm").addEventListener("submit",e=>{
     e.preventDefault();
     const value=$("#emailInput").value.trim(),status=$("#emailStatus");
-    const valid=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);
+    const valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
     status.className="form-status "+(valid?"good":"bad");
     status.textContent=valid?"Looks good — format is valid.":"Enter a valid email address, such as name@example.com.";
   });
