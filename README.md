@@ -1,22 +1,24 @@
 # Notion Archive
 
-Private export of the Notion workspace **Ruang ‽ɴɪ̸͢ʀᴇ**.
+Private point-in-time export of the Notion workspace **Ruang ‽ɴɪ̸͢ʀᴇ**.
 
 Exported: 2026-12-25
 
-## Contents
+## Included
 
-- `profile/about.md` — About page
-- `documents/agent-operating-guide.md` — Agent Operating Guide
-- `projects/rua-whatsapp-cloud-api-cloudflare-worker.md` — RUA project plan and progress log
-- `memories/external-research-tools.md` — Research-tool preference
-- `memories/notion-agent-setup-choice.md` — Shared-context setup choice
+- All 10 pages returned by a workspace search filtered to pages created by the connected Notion user.
+- Both entries in the Notion Memories data source.
+- The workspace About page.
+- The complete RUA project page and DEWAWIBU WEB project page.
 
-## Scope and safety
+## Folder map
 
-This export includes all pages currently listed in the Notion Memories and Documents data sources, plus the workspace About page. Secret values such as access tokens, private keys, and API keys are redacted if detected. Source Notion URLs and page edit timestamps are retained. This is a point-in-time export; rerun the export to capture later changes.
+- `profile/` — workspace profile
+- `documents/` — agent operating guide
+- `projects/` — RUA and DEWAWIBU project documentation
+- `memories/` — saved Notion memory entries
+- `workspace/` — remaining user-created workspace pages and database pages
 
-## Source databases
+## Safety and scope
 
-- Memories: `collection://4307a9dc-c2cb-81ee-a6ed-000bf72729df`
-- Documents: `collection://4307a9dc-c2cb-8131-ab0e-000bd592ac5b`
+Secret values such as access tokens, private keys, and API keys are redacted when detected. Source Notion URLs and page edit timestamps are retained in each file's front matter. The archive is private. This is a point-in-time export; it does not sync automatically when Notion changes. Pages outside the connected workspace or not returned by the connected user's Notion access are not included.
