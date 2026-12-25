@@ -10,6 +10,7 @@
 :root{color-scheme:dark;--bg:#0b1020;--surface:#111a2e;--surface-2:#16223a;--surface-3:#1c2a45;--text:#f3f6ff;--muted:#99a8c4;--line:rgba(180,199,238,.13);--accent:#9b8cff;--accent-2:#67e8d1;--accent-3:#ffa8d3;--good:#7de0b5;--warn:#ffd18b;--shadow:0 24px 70px rgba(0,0,0,.28);--radius:22px;--ease:cubic-bezier(.2,.75,.25,1)}
 html[data-theme="light"]{color-scheme:light;--bg:#f2f5fb;--surface:#fff;--surface-2:#f7f8fd;--surface-3:#edf0fa;--text:#182238;--muted:#62708b;--line:rgba(37,54,92,.13);--accent:#6655dc;--accent-2:#078c7d;--accent-3:#c45492;--shadow:0 20px 55px rgba(43,57,92,.11)}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden;transition:background .3s,color .3s}
 button,input,textarea{font:inherit}
@@ -786,6 +787,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   }));
 
   const palette=$("#paletteBackdrop"),paletteInput=$("#paletteInput");
+  cards.forEach((card,index)=>{
+    card.id="demo-"+String(index+1).padStart(2,"0");
+    const item=document.createElement("button");
+    item.className="palette-item";
+    item.dataset.target="#"+card.id;
+    const label=document.createElement("span");
+    label.textContent=$(".card-title",card).textContent.replace(/^\d+\s*/,"");
+    const hint=document.createElement("small");
+    hint.textContent="Open demo";
+    item.append(label,hint);
+    $("#paletteList").appendChild(item);
+  });
   function openPalette(){palette.hidden=false;paletteInput.value="";filterPalette("");paletteInput.focus();}
   function closePalette(){palette.hidden=true;}
   function filterPalette(value){
@@ -805,8 +818,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     if(action==="theme")setTheme(root.dataset.theme==="dark"?"light":"dark");
     if(action==="motion")setMotion(!motionOff);
   });
+  function keepFocusInside(e,container){
+    if(e.key!=="Tab")return;
+    const focusable=$("button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex='-1'])",container).filter(el=>!el.hidden);
+    if(!focusable.length)return;
+    const first=focusable[0],last=focusable[focusable.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
   document.addEventListener("keydown",e=>{
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette();}
+    if(e.key==="Tab"){
+      if(!modal.hidden)keepFocusInside(e,$(".dialog",modal));
+      else if(!drawer.hidden)keepFocusInside(e,$(".drawer",drawer));
+      else if(!palette.hidden)keepFocusInside(e,$(".palette",palette));
+    }
     if(e.key==="Escape"){
       if(!palette.hidden)closePalette();
       if(!modal.hidden)closeModal();
