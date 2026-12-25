@@ -16,7 +16,7 @@ This repository combines selected Notion exports, curated project records, educa
 1. Read the [RUA project overview](../projects/rua-whatsapp-cloud-api-cloudflare-worker.md).
 2. Review the [RUA platform architecture](../cloudflare/rua-platform.md).
 3. Follow the [Cloudflare learning path](../cloudflare/learning-path.md).
-4. Read the [security model](../cloudflare/security-model.md), [reliability guide](../cloudflare/reliability-patterns.md), and [operations guide](../cloudflare/operations.md).
+4. Read the [API design](../cloudflare/api-design.md), [security model](../cloudflare/security-model.md), [reliability guide](../cloudflare/reliability-patterns.md), and [operations guide](../cloudflare/operations.md).
 5. Practice with the [hands-on labs](../cloudflare/learning-labs.md) using synthetic data only.
 6. Review [architecture decisions](../cloudflare/architecture-decisions.md) before proposing structural changes.
 
@@ -62,6 +62,10 @@ Each project guide should distinguish:
 - **Recommendation:** an engineering suggestion, not necessarily implemented.
 - **Illustrative example:** teaching code or diagrams that are not production configuration.
 - **Unverified:** a claim that requires a new live check.
+
+## Contributing and review
+
+Read the [contributing guide](../CONTRIBUTING.md) before editing. New documents should have a clear audience, source links, snapshot dates, code examples labelled as illustrative or tested, and a public-safety review.
 
 ## How to update an export
 
