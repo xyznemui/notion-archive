@@ -6,11 +6,12 @@
 
 <p align="center">
   <strong>Personal knowledge base · Project records · Agent context</strong><br />
-  A carefully organized, private snapshot of selected Notion workspace content.
+  A structured snapshot of selected Notion workspace content and technical project documentation.
 </p>
 
 <p align="center">
   <a href="projects/README.md">Projects</a> ·
+  <a href="cloudflare/README.md">Cloudflare</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="memories/README.md">Memories</a> ·
   <a href="workspace/README.md">Workspace index</a> ·
@@ -25,25 +26,28 @@
 | --- | --- |
 | Workspace | **Ruang ‽ɴɪ̸͢ʀᴇ** |
 | Repository | `xyznemui/notion-archive` |
-| Visibility | **Private** |
+| Visibility | **Public** |
 | Default branch | `main` |
 | Snapshot date | **25 December 2026** |
 | Source | Connected Notion workspace |
 | Main language | Indonesian, with original English technical terms preserved |
 
-This repository is the durable GitHub copy of selected Notion knowledge. It is designed to be readable first, with the original long-form project exports retained separately for reference.
+This repository is a public documentation snapshot of selected Notion knowledge. It is organized for readability, with curated project guides and preserved long-form source exports.
 
 ## Start here
 
 | I want to… | Open |
 | --- | --- |
 | Check the complete Notion source list | [Source manifest](SOURCES.md) |
-| Understand the archive and its structure | [Documentation guide](docs/README.md) |
 | Review the RUA WhatsApp project | [RUA project overview](projects/rua-whatsapp-cloud-api-cloudflare-worker.md) |
+| Explore RUA Cloudflare infrastructure | [Cloudflare documentation](cloudflare/README.md) |
+| Read Cloudflare architecture | [Workers, Queues, D1 and bindings](cloudflare/rua-platform.md) |
+| Read Cloudflare operational safeguards | [Operations and security](cloudflare/operations.md) |
 | Review the DEWAWIBU WEB project | [DEWAWIBU WEB overview](projects/dewawibu-web-universal-digital-universe.md) |
-| See all saved preferences | [Notion memories](memories/README.md) |
-| Browse other workspace pages | [Workspace index](workspace/README.md) |
-| Compare a summary with its full original export | [Raw source archive](archive/README.md) |
+| Understand the archive | [Documentation guide](docs/README.md) |
+| See saved preferences | [Notion memories](memories/README.md) |
+| Browse workspace pages | [Workspace index](workspace/README.md) |
+| Compare summaries with original exports | [Raw source archive](archive/README.md) |
 
 ## Project portfolio
 
@@ -62,60 +66,66 @@ This repository is the durable GitHub copy of selected Notion knowledge. It is d
   </tr>
 </table>
 
+## RUA Cloudflare platform
+
+```mermaid
+flowchart TD
+    META[Meta WhatsApp Cloud API] --> MAIN[rua-wa-webhook]
+    MAIN --> Q1[[rua-support-events]]
+    Q1 --> SUPPORT[rua-support-worker]
+    SUPPORT --> D1[(rua-support-data · D1)]
+    SUPPORT --> Q2[[rua-integration-jobs]]
+    Q2 --> INTEGRATIONS[rua-integrations-worker]
+    INTEGRATIONS --> D1
+    AGENT[Meta Business Agent] --> CUSTOMER[WhatsApp customer]
+```
+
+- **Main webhook:** receives Meta events and publishes privacy-minimized operational records.
+- **Support Worker:** classifies events, manages support cases and audit history.
+- **Integrations Worker:** processes guarded asynchronous jobs; provider adapters are documented as disabled in the recorded snapshot.
+- **Two Queues and one D1 database:** provide the asynchronous event and job pipeline.
+- **Responder boundary:** Meta Business Agent remains the primary customer responder; Worker-generated AI replies are disabled.
+
+See the [Cloudflare architecture guide](cloudflare/rua-platform.md) for the resource inventory and [operations guide](cloudflare/operations.md) for security and verification practices.
+
 ## Archive map
 
 ```text
 notion-archive/
-├── assets/                 # Visual assets used by this README
-├── archive/
-│   └── raw/                # Preserved long-form Notion exports
-├── docs/                   # How to read, maintain, and verify the archive
-├── documents/              # Operating guides and durable instructions
-├── memories/               # Saved Notion preferences and decisions
+├── assets/                 # Visual assets
+├── archive/raw/            # Long-form Notion exports
+├── cloudflare/             # Cloudflare architecture and operations
+├── docs/                   # Archive maintenance and documentation
+├── documents/              # Operating guides
+├── memories/               # Saved preferences and decisions
 ├── profile/                # Workspace About page
-├── projects/               # Curated project overviews and project index
-└── workspace/              # Other Notion pages and database descriptions
+├── projects/               # Curated project overviews
+└── workspace/              # Other workspace pages and database notes
 ```
-
-## Architecture snapshots
-
-The two projects are separate systems. Their infrastructure and credentials must not be mixed.
-
-```mermaid
-flowchart LR
-    N[Notion workspace] --> E[Curated Markdown export]
-    E --> G[Private GitHub archive]
-    G --> R[RUA project records]
-    G --> D[DEWAWIBU project records]
-    G --> M[Memories and workspace notes]
-```
-
-- **RUA** owns the WhatsApp webhook and its support/event-processing sidecars.
-- **DEWAWIBU WEB** owns its independent public portal Worker and D1 database.
-- The archive stores documentation; it does not deploy either project or synchronize runtime secrets.
 
 ## Archive coverage
 
-This snapshot contains **13 Notion page records** identified through the connected workspace: 10 pages returned by the user-created-page listing, the About page, and 2 saved memory entries. The source databases and their records are indexed in the workspace and memory sections.
+This snapshot contains selected Notion page records, saved memory entries, project summaries, and original long-form exports. It is not a complete export of every Notion database row, uploaded file, or workspace resource.
 
-The project pages in `projects/` are curated reading copies. Their long-form source exports are preserved under `archive/raw/`. This avoids forcing readers to navigate a single extremely long Notion dump while keeping the original record available.
+The project pages in `projects/` are curated reading copies. Their long-form source exports are preserved under `archive/raw/`.
 
-## Privacy and handling
+## Public repository and privacy
 
-- The repository is **Private**. Keep it private.
-- Never commit access tokens, API keys, passwords, OTPs, private keys, cookies, or customer message contents.
-- Use Cloudflare or provider secret stores for runtime credentials; this repository is not a secret manager.
-- Project identifiers and deployment metadata are documentation, not proof of current live state.
-- Read status notes with their recorded dates. A snapshot does not automatically refresh when Notion or production infrastructure changes.
+This repository is **public**. Anyone can read and copy its contents. Before adding or retaining material, review it for:
+
+- Access tokens, API keys, passwords, OTPs, private keys, cookies, and secret values.
+- Customer message bodies, phone numbers, names, or other personal data.
+- Private Notion content or internal operational details that should not be public.
+- Account identifiers or deployment metadata that are unnecessary for public documentation.
+
+Runtime credentials belong in Cloudflare secret stores, not GitHub. This archive is not a secret manager. If sensitive material is found in current files or commit history, remove it and rotate the affected credential; deleting a current file alone does not erase historical commits.
 
 ## Keeping it current
 
-This is a **point-in-time export**, not a live Notion-to-GitHub sync. When the Notion workspace changes, refresh the affected source pages, update the export date and source metadata, and verify every changed file on GitHub.
-
-See [the archive maintenance guide](docs/README.md) for the recommended update process.
+This is a **point-in-time export**, not a live Notion-to-GitHub sync. Refresh affected pages when Notion or production infrastructure changes. Update source dates and verify the resulting GitHub files. Cloudflare status notes are historical snapshots; check the live dashboard before making operational changes.
 
 ---
 
 <p align="center">
-  <sub>Maintained as a private knowledge archive · Export snapshot: 2026-12-25</sub>
+  <sub>Public documentation archive · Export snapshot: 2026-12-25</sub>
 </p>
