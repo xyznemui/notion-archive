@@ -318,7 +318,7 @@ Referensi: [Xendit Subscriptions](https://docs.xendit.co/docs/how-subscriptions-
 - Follow-up katalog: /api/features berisi 73 objek unik; D1 query-read-only mengonfirmasi 73 fitur enabled; homepage grid pada clean state merender 73 kartu. Pemeriksaan awal 74 vs 73 merupakan pembacaan tidak konsisten dari browser automation; pemeriksaan ulang menghasilkan 73 vs 73. Ekstraksi data-id browser mencatat 2 atribut yang tidak terbaca dan 1 variasi penulisan ID; source renderer menggunakan [f.id](http://f.id) dari API, sehingga perlu QA klik individual untuk memastikan interaksi seluruh kartu.
 - D1 setelah rilis: users=0, payment\_orders=0, subscriptions=0, sessions=0, features=73. Tidak ada data pelanggan/order yang dibuat oleh smoke test.
 - QRIS tetap statis DANA; order harus dibayar dengan nominal unik dan Owner mencocokkan transaksi di DANA Bisnis secara manual sebelum aktivasi. Tidak ada auto-renew, settlement otomatis, atau payment webhook.
-- Owner bootstrap record tersedia untuk <code>nurxyz06@gmail.com</code>, belum dikonsumsi. Belum ada user/Owner account di D1; Owner harus mendaftar dan claim melalui UI sebelum dapat mengonfirmasi pembayaran.
+- Owner bootstrap record tersedia untuk <code>[REDACTED_EMAIL]</code>, belum dikonsumsi. Belum ada user/Owner account di D1; Owner harus mendaftar dan claim melalui UI sebelum dapat mengonfirmasi pembayaran.
 - Batasan yang tetap dinyatakan di situs: email verification dan password-reset delivery belum dikonfigurasi; Terms dan Privacy masih beta; refund/dispute policy, legal/PDP/PSE review, mobile 390px QA, transaksi QRIS nyata, dan end-to-end signup/login/Owner/payment belum lulus. Jangan menyatakan siap untuk peluncuran komersial penuh sebelum seluruh kontrol tersebut selesai.
 - Rilis 1.3.8 adalah deployment produksi yang live, tetapi status bisnis tetap beta terbatas sampai onboarding Owner, transaksi QRIS nyata, email recovery, kebijakan konsumen, dan mobile QA selesai.
 
@@ -327,8 +327,8 @@ Referensi: [Xendit Subscriptions](https://docs.xendit.co/docs/how-subscriptions-
 ### Hasil pemeriksaan aktual
 
 - Produksi tetap Worker version 26 / aplikasi v1.3.8, 100% trafik. Tidak ada perubahan produksi atau deployment pada audit ini.
-- Cloudflare Email Sending untuk <code>dewawibuweb.my.id</code> sudah onboard dan DNS berstatus <code>ready</code> (MX, SPF, DKIM, DMARC). Akun menunjukkan kuota 200 pesan/hari dan <code>recipient_mode=verified_only</code>. Penerima yang terverifikasi saat audit: <code>nurxyz06@gmail.com</code> dan <code>casnire@yahoo.com</code>.
-- Satu email uji dikirim ke <code>nurxyz06@gmail.com</code>; Cloudflare menerima permintaan dan menaruhnya dalam status <code>queued</code>, bukan bukti inbox delivery. Message ID: <code>M60h4CwcYD756ZFnIqlbzb27LWOy9O8e3fpf@dewawibuweb.my.id</code>. Endpoint pembacaan pesan mengembalikan not found; jangan menyatakan email diterima inbox.
+- Cloudflare Email Sending untuk <code>dewawibuweb.my.id</code> sudah onboard dan DNS berstatus <code>ready</code> (MX, SPF, DKIM, DMARC). Akun menunjukkan kuota 200 pesan/hari dan <code>recipient_mode=verified_only</code>. Penerima yang terverifikasi saat audit: <code>[REDACTED_EMAIL]</code> dan <code>[REDACTED_EMAIL]</code>.
+- Satu email uji dikirim ke <code>[REDACTED_EMAIL]</code>; Cloudflare menerima permintaan dan menaruhnya dalam status <code>queued</code>, bukan bukti inbox delivery. Message ID: <code>[REDACTED_EMAIL]</code>. Endpoint pembacaan pesan mengembalikan not found; jangan menyatakan email diterima inbox.
 - Worker <code>dewawibuweb-portal</code> belum memiliki binding <code>send_email</code>. Signup masih menulis <code>email_verified=0</code>; login tidak memeriksa flag tersebut; UI menyatakan verifikasi email dan reset password belum aktif. Penerima umum non-terverifikasi tidak dapat menerima email dari akun Free dalam mode ini. Upgrade Worker Paid belum dilakukan.
 - Owner bootstrap masih belum dikonsumsi. Ditemukan mismatch waktu: <code>owner_bootstrap.expires_at</code> tersimpan dalam epoch seconds, sedangkan <code>/owner/claim</code> membandingkannya dengan <code>Date.now()</code> (milliseconds). Dengan demikian record yang ada tidak dapat dipakai oleh handler saat ini. Token plaintext lama tidak ada karena hanya hash yang disimpan. Token baru belum diterbitkan dan tidak ada akun Owner dibuat.
 - D1 saat audit baca-saja: users=0, payment\_orders=0, subscriptions=0, sessions=0, enabled\_features=73. Tidak ada akun, order, atau transaksi uji yang dibuat.
@@ -359,7 +359,7 @@ Situs tidak boleh menggunakan klausul “semua pembayaran tidak dapat dikembalik
 
 <b>Usulan awal Complaint & Dispute:</b>
 
-1. Kanal pengaduan: <code>nurxyz06@gmail.com</code> dan <code>admin@dewawibuweb.my.id</code> (keduanya diarahkan ke inbox support Owner).
+1. Kanal pengaduan: <code>[REDACTED_EMAIL]</code> dan <code>[REDACTED_EMAIL]</code> (keduanya diarahkan ke inbox support Owner).
 2. Minta nomor order, tanggal/waktu, nominal, nama paket, dan referensi pembayaran. Jangan meminta PIN, OTP, kata sandi, atau data kartu.
 3. Berikan konfirmasi penerimaan pengaduan dalam 1 hari kerja dan target jawaban awal/penanganan dalam 5 hari kerja; jika butuh investigasi tambahan, jelaskan status dan perkiraan tindak lanjut kepada pelanggan. Ini adalah target layanan yang diusulkan, bukan kutipan tenggat undang-undang.
 4. Utamakan konsultasi/negosiasi; jika tidak tercapai, informasikan opsi konsiliasi/mediasi/arbitrase atau jalur BPSK/pengadilan sesuai hukum yang berlaku.
@@ -395,7 +395,7 @@ Referensi pemerintah:
 ### Koreksi deployment dan kandidat Owner bootstrap — 22 Desember 2026
 
 - Worker upload version 27 (<code>4696db3f-39e6-4d53-b260-caa955d76784</code>) secara otomatis membuat deployment 100% melalui Cloudflare. Ini tidak sesuai dengan release gate proyek. Segera dibuat deployment pemulihan <code>9f472cc1-c2dd-4f28-aa53-a5f38531e4ca</code> yang mengembalikan version 26 (<code>0158468a-e1ee-49c2-97ab-67eeaf94a5e3</code>) ke 100% trafik. Pemeriksaan daftar deployment mengonfirmasi deployment terbaru menunjuk version 26 100%; version 27 tidak lagi menerima trafik.
-- Version 27 berisi perbaikan parsing expiry Owner bootstrap (mendukung epoch seconds dan milliseconds), route <code>/owner/bootstrap/resend</code>, UI tombol permintaan kunci, dan binding <code>EMAIL</code> yang membatasi pengiriman hanya dari <code>noreply@dewawibuweb.my.id</code> ke <code>nurxyz06@gmail.com</code>. Cloudflare menerima upload/syntax validation, tetapi preview QA dan alur email belum diuji.
+- Version 27 berisi perbaikan parsing expiry Owner bootstrap (mendukung epoch seconds dan milliseconds), route <code>/owner/bootstrap/resend</code>, UI tombol permintaan kunci, dan binding <code>EMAIL</code> yang membatasi pengiriman hanya dari <code>[REDACTED_EMAIL]</code> ke <code>[REDACTED_EMAIL]</code>. Cloudflare menerima upload/syntax validation, tetapi preview QA dan alur email belum diuji.
 - Tidak ada email aktivasi Owner, token baru, signup, atau transaksi QRIS dibuat oleh kandidat. D1 tidak dimutasi oleh proses upload dan rollback.
 - Jangan melakukan upload Worker script melalui endpoint yang otomatis membuat deployment tanpa memperhitungkan efeknya. Kandidat yang belum disetujui harus diuji menggunakan workflow preview/version yang tidak mengubah trafik, kemudian deployment hanya dilakukan setelah instruksi eksplisit pengguna.
 - Kandidat version 27 hanya menyiapkan email Owner-specific. Ini bukan implementasi email verification/password reset untuk pelanggan umum. Cloudflare mengonfirmasi Workers Free hanya dapat mengirim ke verified destination addresses; kiriman ke alamat lain memerlukan Workers Paid. Saat ini binding di kandidat dibatasi ekstra hanya ke alamat Owner.
@@ -431,7 +431,7 @@ Referensi pemerintah:
 - Produksi: deployment <code>7591e950-84a7-40c3-bf1e-8b031bb3f004</code> menempatkan version 29 pada 100% trafik.
 - Production smoke health pada <code>https://dewawibuweb.my.id/api/health</code> mengembalikan <code>{"status":"operational","service":"DEWAWIBU WEB","version":"1.3.9","region":"APAC","timezone":"Asia/Jakarta"}</code>.
 - TinyFish production auth test: signup → account menu authenticated → sign-out → sign-in ulang → account menu authenticated.
-- QA account <code>qa-prod-signup-20261222@example.com</code> dan sesi terkait dihapus langsung di D1 setelah tes. Cascade deletion tercatat 2 row. Verifikasi akhir: qa\_user=0, qa\_sessions=0, users=0, orders=0, subscriptions=0, enabled\_features=73.
+- QA account <code>[REDACTED_EMAIL]</code> dan sesi terkait dihapus langsung di D1 setelah tes. Cascade deletion tercatat 2 row. Verifikasi akhir: qa\_user=0, qa\_sessions=0, users=0, orders=0, subscriptions=0, enabled\_features=73.
 - Preview QA account juga sudah dibersihkan. D1 tidak menyimpan akun atau order uji. Tidak ada pembayaran/QRIS yang dilakukan.
 - QA report: [Preview auth test](https://agent.tinyfish.ai/runs/3e003b30-b38f-4ad7-b6d9-822bb036c8fb), [Production auth test](https://agent.tinyfish.ai/runs/8611e373-6316-4ad3-9b6d-6ee9eb848e49).
 
@@ -730,7 +730,7 @@ Production is live on version 60 at 100% traffic. Monitor errors and user-facing
 
 <b>Status:</b> DEPLOYED ke production.
 
-- Owner utama: <code>nurxyz06@gmail.com</code>. Akun sudah mempunyai role <code>owner</code>, tier <code>universe</code>, dan status <code>active</code>.
+- Owner utama: <code>[REDACTED_EMAIL]</code>. Akun sudah mempunyai role <code>owner</code>, tier <code>universe</code>, dan status <code>active</code>.
 - Owner Activation sekarang dapat dijalankan berulang kali tanpa bergantung pada activation token yang kedaluwarsa atau sudah dikonsumsi.
 - Aktivasi wajib dilakukan dari sesi login yang valid; alamat email pada formulir harus sama dengan email sesi dan harus cocok dengan <code>owner_bootstrap.owner_email</code> yang tersimpan. Aktivasi dibatasi 10 percobaan per jendela 15 menit dan dicatat sebagai <code>owner_activation_reused</code>.
 - Tidak ada bearer key permanen yang dapat digunakan tanpa sesi akun. Role Owner bersifat persisten; sesi login tetap mengikuti masa berlaku normal aplikasi (14 hari), lalu pemilik login kembali.
