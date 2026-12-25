@@ -6,25 +6,26 @@ last_edited: "2026-12-08T12:47:14.658Z"
 
 # Buat apa saja di halaman
 
-### Perintah slash
+A short Notion help page about creating and moving page blocks.
 
-- [ ] Ketik <code>/</code> di mana saja pada halaman untuk melihat apa yang dapat Anda tambahkan ke halaman — Header, tabel, daftar periksa, gambar, dll.
+## Slash commands
 
-<columns>
-<column ratio="50">
-<callout color="purple_bg">
-<i><span color="purple">Ngomong-ngomong, semua yang ada di halaman adalah blok… Anda bisa menyeret blok untuk memindahkannya!</span></i>
-</callout>
+Type `/` anywhere on a page to open the menu of available blocks, such as:
 
-### Pintasan berguna
-</column>
-<column ratio="50">
-<callout icon="👋">
-Bisakah Anda mencari tahu cara menyeret saya ke sana kemari?
-</callout>
-</column>
-</columns>
+- Headings
+- Tables
+- Checklists
+- Images
+- Other supported page blocks
 
-- [ ] Tampilkan atau sembunyikan bilah sisi Anda dengan <code>⌘ + \ (Mac) / Ctrl + \ (Windows/Linux)</code>
-- [ ] Cari dengan <code>⌘ + K (Mac) / Ctrl + K (Windows/Linux)</code>
-- [ ] Aktifkan atau nonaktifkan Notion AI dengan <code>⌘ + J (Mac) / Ctrl + J (Windows/Linux)</code>
+## Useful keyboard shortcuts
+
+| Action | Mac | Windows / Linux |
+| --- | --- | --- |
+| Show or hide the sidebar | `⌘ + \\ ` | `Ctrl + \\ ` |
+| Search | `⌘ + K` | `Ctrl + K` |
+| Toggle Notion AI | `⌘ + J` | `Ctrl + J` |
+
+The original page also notes that page content is built from movable blocks.
+
+[Open the original help page in Notion](https://app.notion.com/p/4307a9dcc2cb81f1bdbcc2feb2748189)
