@@ -93,6 +93,8 @@ If a secret is accidentally committed, rotate it immediately. Deleting the curre
 - [ ] Code blocks are labelled as illustrative or tested.
 - [ ] Relative links work.
 - [ ] Diagrams render in GitHub Markdown.
+- [ ] Interactive demos work on keyboard and mobile-sized screens.
+- [ ] Reduced-motion preferences are respected.
 - [ ] No secrets or personal data are present.
 - [ ] Third-party media has appropriate permission and attribution.
 - [ ] The relevant index/README is updated.
