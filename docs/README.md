@@ -11,6 +11,7 @@ This repository combines selected Notion exports, curated project records, educa
 4. Read the [Cloudflare learning hub](../cloudflare/README.md).
 5. Use the [glossary](../cloudflare/glossary.md) when technical terms are unfamiliar.
 6. Open the [animation gallery](../media/README.md) for the referenced X post.
+7. Try the [24-interaction UI Lab](../showcase/README.md) in the browser.
 
 ### RUA maintainer
 1. Read the [RUA project overview](../projects/rua-whatsapp-cloud-api-cloudflare-worker.md).
@@ -95,3 +96,4 @@ Read the [contributing guide](../CONTRIBUTING.md) before editing. New documents 
 - [Original RUA export](../archive/raw/notion-rua-whatsapp-cloud-api-cloudflare-worker.md)
 - [Original DEWAWIBU WEB export](../archive/raw/notion-dewawibu-web-universal-digital-universe.md)
 - [Original X post for media gallery](https://x.com/KungfuHavestyle/status/2136181124699427291)
+- [Ruang UI Lab — interactive showcase](../showcase/README.md)
