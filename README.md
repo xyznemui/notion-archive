@@ -13,7 +13,8 @@
   <a href="projects/README.md">Projects</a> ·
   <a href="cloudflare/README.md">Learn Cloudflare</a> ·
   <a href="media/README.md">Animation Gallery</a> ·
-  <a href="showcase/README.md">Interactive UI Lab</a> ·
+  <a href="https://xyznemui.github.io/notion-archive/showcase/">Live UI Lab</a> ·
+  <a href="showcase/README.md">UI Lab Docs</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="memories/README.md">Memories</a> ·
@@ -92,7 +93,7 @@ The [Cloudflare architecture guide](cloudflare/rua-platform.md) explains the com
 
 The [ARTIFICIAL MESSIAH WAR gallery](media/README.md) lists all ten animated media attachments from the referenced X post, with public preview images, direct playback links, and creator attribution. The animations remain hosted by X; this repository does not claim ownership or redistribute the original files.
 
-The [Ruang UI Lab](showcase/README.md) includes 24 working, browser-based interface interactions: motion, feedback, navigation, charts, controls, validation, and customization. Open the [live HTML preview](https://htmlpreview.github.io/?https://github.com/xyznemui/notion-archive/blob/main/showcase/index.html) to try them immediately.
+The [Ruang UI Lab](https://xyznemui.github.io/notion-archive/showcase/) is published on GitHub Pages and includes 24 working, browser-based interface interactions: motion, feedback, navigation, charts, controls, validation, and customization. Read the [showcase guide](showcase/README.md) or open the [site landing page](https://xyznemui.github.io/notion-archive/).
 
 ## Archive map
 
