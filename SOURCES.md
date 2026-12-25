@@ -2,11 +2,11 @@
 
 Snapshot date: **25 December 2026**  
 Notion workspace: **Ruang ‽ɴɪ̸͢ʀᴇ**  
-GitHub repository: [xyznemui/notion-archive](https://github.com/xyznemui/notion-archive) — **Private**
+GitHub repository: [xyznemui/notion-archive](https://github.com/xyznemui/notion-archive) — **Public**
 
 ## Export coverage
 
-The selected export contains **13 Notion page records**:
+The selected Notion export contains **13 Notion page records**:
 
 - 10 pages returned by the workspace page listing filtered to pages created by the connected user.
 - 1 workspace About page.
@@ -31,6 +31,25 @@ The 10-page listing includes project pages, database pages, and the Agent Operat
 | [Tugas Saya](https://app.notion.com/p/2d256e3350964ca5ad7c6a1e929fa91c) | Saved task view | [Markdown](workspace/tugas-saya.md) |
 | [Tampilan beranda](https://app.notion.com/p/749c0f4f172b41188e58e9a1a4a1959b) | Database / home view | [Markdown](workspace/tampilan-beranda.md) |
 | [Buat apa saja di halaman](https://app.notion.com/p/4307a9dcc2cb81f1bdbcc2feb2748189) | Notion help page | [Markdown](workspace/buat-apa-saja-di-halaman.md) |
+
+## Additional learning documentation
+
+The following guides are educational documentation created for this public repository, not additional Notion-exported source pages:
+
+- [Cloudflare learning hub](cloudflare/README.md)
+- [RUA platform architecture](cloudflare/rua-platform.md)
+- [Cloudflare hands-on labs](cloudflare/learning-labs.md)
+- [DEWAWIBU architecture and product guide](projects/dewawibu-architecture-guide.md)
+- [DEWAWIBU account and membership guide](projects/dewawibu-account-and-membership.md)
+- [DEWAWIBU payments and integrations guide](projects/dewawibu-payments-and-integrations.md)
+- [DEWAWIBU security and release guide](projects/dewawibu-security-and-release.md)
+
+## External media reference
+
+- [ARTIFICIAL MESSIAH WAR — original X post](https://x.com/KungfuHavestyle/status/2136181124699427291)
+- [Public animation gallery](media/README.md)
+
+The gallery links to the original X-hosted media and includes source attribution. It is not part of the Notion export and does not rehost the creator's animation files.
 
 ## Export limitations
 
