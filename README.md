@@ -5,17 +5,17 @@
 </p>
 
 <p align="center">
-  <strong>Personal knowledge base · Project records · Agent context</strong><br />
-  A structured snapshot of selected Notion workspace content and technical project documentation.
+  <strong>Knowledge base · Project records · Cloudflare learning library</strong><br />
+  A structured public archive of selected Notion knowledge and technical documentation.
 </p>
 
 <p align="center">
   <a href="projects/README.md">Projects</a> ·
-  <a href="cloudflare/README.md">Cloudflare</a> ·
+  <a href="cloudflare/README.md">Learn Cloudflare</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="memories/README.md">Memories</a> ·
-  <a href="workspace/README.md">Workspace index</a> ·
-  <a href="archive/README.md">Original exports</a>
+  <a href="workspace/README.md">Workspace</a> ·
+  <a href="archive/README.md">Source exports</a>
 </p>
 
 ---
@@ -29,25 +29,24 @@
 | Visibility | **Public** |
 | Default branch | `main` |
 | Snapshot date | **25 December 2026** |
-| Source | Connected Notion workspace |
-| Main language | Indonesian, with original English technical terms preserved |
+| Main topics | RUA, Cloudflare, DEWAWIBU WEB, agent context |
 
-This repository is a public documentation snapshot of selected Notion knowledge. It is organized for readability, with curated project guides and preserved long-form source exports.
+This repository is a public documentation snapshot of selected Notion knowledge. It includes curated project guides, preserved source exports, and a learning library for developers who want to understand the architecture behind the projects.
 
-## Start here
+## Choose your path
 
-| I want to… | Open |
+| If you want to… | Start here |
 | --- | --- |
-| Check the complete Notion source list | [Source manifest](SOURCES.md) |
-| Review the RUA WhatsApp project | [RUA project overview](projects/rua-whatsapp-cloud-api-cloudflare-worker.md) |
-| Explore RUA Cloudflare infrastructure | [Cloudflare documentation](cloudflare/README.md) |
-| Read Cloudflare architecture | [Workers, Queues, D1 and bindings](cloudflare/rua-platform.md) |
-| Read Cloudflare operational safeguards | [Operations and security](cloudflare/operations.md) |
-| Review the DEWAWIBU WEB project | [DEWAWIBU WEB overview](projects/dewawibu-web-universal-digital-universe.md) |
-| Understand the archive | [Documentation guide](docs/README.md) |
-| See saved preferences | [Notion memories](memories/README.md) |
-| Browse workspace pages | [Workspace index](workspace/README.md) |
-| Compare summaries with original exports | [Raw source archive](archive/README.md) |
+| Learn Cloudflare from beginner to maintainer | [Cloudflare Learning Hub](cloudflare/README.md) |
+| Understand Workers, bindings, and HTTP lifecycle | [Workers fundamentals](cloudflare/workers-fundamentals.md) |
+| Learn Queues, retries, and idempotency | [Queues and event-driven design](cloudflare/queues-and-events.md) |
+| Learn D1, SQL, and migrations | [D1 data layer](cloudflare/d1-data-layer.md) |
+| Understand security and webhook protection | [Security model](cloudflare/security-model.md) |
+| Troubleshoot production symptoms | [Observability handbook](cloudflare/observability-and-troubleshooting.md) |
+| Practice with safe exercises | [Hands-on labs](cloudflare/learning-labs.md) |
+| Review RUA's actual documented architecture | [RUA project overview](projects/rua-whatsapp-cloud-api-cloudflare-worker.md) |
+| Review DEWAWIBU WEB | [DEWAWIBU WEB overview](projects/dewawibu-web-universal-digital-universe.md) |
+| Find original Notion source records | [Source manifest](SOURCES.md) |
 
 ## Project portfolio
 
@@ -80,13 +79,7 @@ flowchart TD
     AGENT[Meta Business Agent] --> CUSTOMER[WhatsApp customer]
 ```
 
-- **Main webhook:** receives Meta events and publishes privacy-minimized operational records.
-- **Support Worker:** classifies events, manages support cases and audit history.
-- **Integrations Worker:** processes guarded asynchronous jobs; provider adapters are documented as disabled in the recorded snapshot.
-- **Two Queues and one D1 database:** provide the asynchronous event and job pipeline.
-- **Responder boundary:** Meta Business Agent remains the primary customer responder; Worker-generated AI replies are disabled.
-
-See the [Cloudflare architecture guide](cloudflare/rua-platform.md) for the resource inventory and [operations guide](cloudflare/operations.md) for security and verification practices.
+The [Cloudflare architecture guide](cloudflare/rua-platform.md) explains the components. The [learning path](cloudflare/learning-path.md) teaches the concepts in sequence.
 
 ## Archive map
 
@@ -94,8 +87,8 @@ See the [Cloudflare architecture guide](cloudflare/rua-platform.md) for the reso
 notion-archive/
 ├── assets/                 # Visual assets
 ├── archive/raw/            # Long-form Notion exports
-├── cloudflare/             # Cloudflare architecture and operations
-├── docs/                   # Archive maintenance and documentation
+├── cloudflare/             # Tutorials, architecture, and operations
+├── docs/                   # Archive guide and maintenance
 ├── documents/              # Operating guides
 ├── memories/               # Saved preferences and decisions
 ├── profile/                # Workspace About page
@@ -103,29 +96,20 @@ notion-archive/
 └── workspace/              # Other workspace pages and database notes
 ```
 
-## Archive coverage
-
-This snapshot contains selected Notion page records, saved memory entries, project summaries, and original long-form exports. It is not a complete export of every Notion database row, uploaded file, or workspace resource.
-
-The project pages in `projects/` are curated reading copies. Their long-form source exports are preserved under `archive/raw/`.
-
 ## Public repository and privacy
 
-This repository is **public**. Anyone can read and copy its contents. Before adding or retaining material, review it for:
+This repository is **public**. Anyone can read and copy its contents. Do not commit access tokens, API keys, passwords, OTPs, private keys, cookies, customer message bodies, phone numbers, or private workspace material.
 
-- Access tokens, API keys, passwords, OTPs, private keys, cookies, and secret values.
-- Customer message bodies, phone numbers, names, or other personal data.
-- Private Notion content or internal operational details that should not be public.
-- Account identifiers or deployment metadata that are unnecessary for public documentation.
+Runtime credentials belong in Cloudflare secret stores, not GitHub. If sensitive material is found in current files or commit history, remove it and rotate the affected credential; deleting a current file alone does not erase historical commits.
 
-Runtime credentials belong in Cloudflare secret stores, not GitHub. This archive is not a secret manager. If sensitive material is found in current files or commit history, remove it and rotate the affected credential; deleting a current file alone does not erase historical commits.
+## Accuracy and freshness
 
-## Keeping it current
+This is a **point-in-time export**, not a live Notion-to-GitHub sync. RUA infrastructure notes are based on a 25 December 2026 snapshot. They do not guarantee the current state of Cloudflare or Meta. Check live configuration before making operational changes.
 
-This is a **point-in-time export**, not a live Notion-to-GitHub sync. Refresh affected pages when Notion or production infrastructure changes. Update source dates and verify the resulting GitHub files. Cloudflare status notes are historical snapshots; check the live dashboard before making operational changes.
+Educational examples are intended for learning. Use synthetic data and isolated resources; never point practice exercises at production.
 
 ---
 
 <p align="center">
-  <sub>Public documentation archive · Export snapshot: 2026-12-25</sub>
+  <sub>Public documentation and learning archive · Snapshot: 2026-12-25</sub>
 </p>
