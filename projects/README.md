@@ -15,6 +15,7 @@ RUA keeps Meta Business Agent as its primary customer responder. The Cloudflare 
 - [Cloudflare infrastructure and learning hub](../cloudflare/README.md)
 - [Workers, Queues, D1 and system architecture](../cloudflare/rua-platform.md)
 - [Webhook engineering](../cloudflare/webhook-engineering.md)
+- [API and provider integration design](../cloudflare/api-design.md)
 - [Security and reliability](../cloudflare/security-model.md)
 - [Incident runbooks](../cloudflare/incident-runbooks.md)
 - [Architecture decisions](../cloudflare/architecture-decisions.md)
