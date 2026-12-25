@@ -1,0 +1,30 @@
+name: Validate UI Showcase
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "showcase/**"
+      - ".github/workflows/showcase-check.yml"
+  pull_request:
+    paths:
+      - "showcase/**"
+      - ".github/workflows/showcase-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Static showcase checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate showcase
+        run: node showcase/validate.mjs
