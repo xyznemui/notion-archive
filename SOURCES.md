@@ -73,6 +73,14 @@ The following educational guides were created for this public repository. They a
 - [Payments and provider integrations](projects/dewawibu-payments-and-integrations.md)
 - [Security, privacy and release readiness](projects/dewawibu-security-and-release.md)
 
+### Interactive UI Lab
+
+- [Ruang UI Lab — 24 live UI interactions](showcase/README.md)
+- [Standalone HTML, CSS and JavaScript source](showcase/index.html)
+- [Static validation script](showcase/validate.mjs)
+
+The UI Lab is original educational code inspired by public component-library patterns and community discussions. It is not part of the Notion export and does not copy third-party assets.
+
 ## External media reference
 
 - [ARTIFICIAL MESSIAH WAR — original X post](https://x.com/KungfuHavestyle/status/2136181124699427291)
