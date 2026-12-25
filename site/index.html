@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Ruang UI Lab — 24 live interface experiments, purposeful motion, and polished interactive components.">
+<title>Ruang — Interactive UI Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#080d1a;--panel:#111a2c;--text:#f4f6ff;--muted:#9daac4;--line:#27334d;--mint:#6ce7d0;--violet:#ab9bff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% 10%,#29254c 0,transparent 42%),radial-gradient(ellipse at 12% 86%,#123b43 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(1040px,calc(100% - 36px));margin:auto;padding:56px 0 42px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--muted);font-size:13px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:800;letter-spacing:-.04em}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--mint));color:#09111f}
+.pill{border:1px solid var(--line);border-radius:99px;padding:6px 11px}
+.hero{padding:100px 0 70px;max-width:800px}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:800}
+h1{font-size:clamp(44px,8vw,82px);line-height:.98;letter-spacing:-.07em;margin:22px 0}
+.gradient{background:linear-gradient(100deg,#c0b4ff,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:var(--muted);max-width:650px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+a.button{display:inline-flex;align-items:center;gap:10px;text-decoration:none;padding:13px 18px;border-radius:13px;border:1px solid var(--line);color:var(--text);font-weight:700}
+a.primary{background:linear-gradient(105deg,#c1b5ff,#73ead4);border:0;color:#08111d}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.stat,.feature{border:1px solid var(--line);background:rgba(17,26,44,.75);border-radius:18px;padding:18px}
+.stat strong{display:block;font-size:26px;letter-spacing:-.05em}.stat span,.feature p{font-size:13px;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.feature b{display:block;margin-bottom:5px}.feature p{margin:0}
+footer{border-top:1px solid var(--line);padding-top:22px;margin-top:60px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:650px){main{padding-top:28px}.hero{padding:72px 0 48px}.stats,.features{grid-template-columns:1fr}.stat{display:flex;align-items:center;gap:14px}.stat strong{min-width:65px}}
+</style>
+</head>
+<body>
+<main>
+<nav><div class="brand"><span class="mark">R</span> ruang / archive</div><span class="pill">Public · Open playground</span></nav>
+<section class="hero">
+<div class="eyebrow">A small laboratory for better interfaces</div>
+<h1>Make the web feel <span class="gradient">alive.</span></h1>
+<p>Explore a hands-on library of 24 polished interface experiments: tasteful motion, responsive controls, microinteractions, feedback, and useful UI patterns. No account, setup, or framework required.</p>
+<div class="actions">
+<a class="button primary" href="./showcase/">Launch the 24 interactive demos <span aria-hidden="true">↗</span></a>
+<a class="button" href="https://github.com/xyznemui/notion-archive">View source on GitHub</a>
+</div>
+<div class="stats">
+<div class="stat"><strong>24</strong><span>Interactive components</span></div>
+<div class="stat"><strong>0</strong><span>External runtime dependencies</span></div>
+<div class="stat"><strong>100%</strong><span>Responsive and motion-aware</span></div>
+</div>
+</section>
+<section>
+<div class="eyebrow">Inside the lab</div>
+<h2 style="font-size:28px;letter-spacing:-.04em;margin:8px 0">Explore by interaction</h2>
+<div class="features">
+<div class="feature"><b>Motion & depth</b><p>Glass surfaces, spotlight, 3D tilt, magnetic actions, animated gradients, and typewriter reveals.</p></div>
+<div class="feature"><b>Controls & navigation</b><p>Tabs, accordion, drawers, carousels, switches, command search, and reorderable lists.</p></div>
+<div class="feature"><b>Feedback & data</b><p>Toasts, modal, progress ring, charts, skeleton loading, validation, metrics, and copy actions.</p></div>
+</div>
+</section>
+<footer><span>Ruang UI Lab · Original educational interface experiments</span><span><a href="./showcase/" style="color:var(--mint)">Open showcase</a> · <a href="https://github.com/xyznemui/notion-archive" style="color:var(--mint)">Repository</a></span></footer>
+</main>
+</body>
+</html>
