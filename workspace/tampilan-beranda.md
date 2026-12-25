@@ -1,14 +1,13 @@
 ---
 title: "Tampilan beranda"
 source: "https://app.notion.com/p/749c0f4f172b41188e58e9a1a4a1959b"
-last_edited: "unknown"
+snapshot: "2026-12-25"
 ---
 
 # Tampilan beranda
 
-<database url="https://app.notion.com/p/749c0f4f172b41188e58e9a1a4a1959b" inline="false" icon="/images/icons/collection-table.84137af6.svg">
-The title of this Database is: Tampilan beranda
-<ancestor-path>
-<parent-page url="https://app.notion.com/p/1ccf467a60b04b0d94d683e7dcdda9a7" title="Beranda"/>
-</ancestor-path>
-</database>
+> Notion database page / home view.
+
+The source page is a database container under the Notion page **Beranda**. The fetched page did not include a data-source schema or database rows, so this archive preserves the page identity and source link without inventing its contents.
+
+[Open Tampilan beranda in Notion](https://app.notion.com/p/749c0f4f172b41188e58e9a1a4a1959b)
