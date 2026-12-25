@@ -13,6 +13,7 @@
   <a href="projects/README.md">Projects</a> ·
   <a href="cloudflare/README.md">Learn Cloudflare</a> ·
   <a href="media/README.md">Animation Gallery</a> ·
+  <a href="showcase/README.md">Interactive UI Lab</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="memories/README.md">Memories</a> ·
@@ -50,6 +51,7 @@ This repository is a public documentation snapshot of selected Notion knowledge.
 | Understand project decisions | [RUA architecture decisions](cloudflare/architecture-decisions.md) |
 | Explore DEWAWIBU account, payments, and architecture | [DEWAWIBU project guides](projects/README.md) |
 | View all ten animations from the X post | [ARTIFICIAL MESSIAH WAR gallery](media/README.md) |
+| Try 24 interactive UI features | [Ruang UI Lab](showcase/README.md) |
 | Contribute a source-backed improvement | [Contributing guide](CONTRIBUTING.md) |
 | Find original Notion source records | [Source manifest](SOURCES.md) |
 
@@ -90,6 +92,8 @@ The [Cloudflare architecture guide](cloudflare/rua-platform.md) explains the com
 
 The [ARTIFICIAL MESSIAH WAR gallery](media/README.md) lists all ten animated media attachments from the referenced X post, with public preview images, direct playback links, and creator attribution. The animations remain hosted by X; this repository does not claim ownership or redistribute the original files.
 
+The [Ruang UI Lab](showcase/README.md) includes 24 working, browser-based interface interactions: motion, feedback, navigation, charts, controls, validation, and customization. Open the [live HTML preview](https://htmlpreview.github.io/?https://github.com/xyznemui/notion-archive/blob/main/showcase/index.html) to try them immediately.
+
 ## Archive map
 
 ```text
@@ -103,6 +107,7 @@ notion-archive/
 ├── memories/               # Saved preferences and decisions
 ├── profile/                # Workspace About page
 ├── projects/               # Curated project overviews and guides
+├── showcase/               # 24 interactive UI demos
 └── workspace/              # Other workspace pages and database notes
 ```
 
