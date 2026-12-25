@@ -37,6 +37,7 @@ This repository is the durable GitHub copy of selected Notion knowledge. It is d
 
 | I want to… | Open |
 | --- | --- |
+| Check the complete Notion source list | [Source manifest](SOURCES.md) |
 | Understand the archive and its structure | [Documentation guide](docs/README.md) |
 | Review the RUA WhatsApp project | [RUA project overview](projects/rua-whatsapp-cloud-api-cloudflare-worker.md) |
 | Review the DEWAWIBU WEB project | [DEWAWIBU WEB overview](projects/dewawibu-web-universal-digital-universe.md) |
