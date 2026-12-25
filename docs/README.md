@@ -11,7 +11,7 @@ This repository combines selected Notion exports, curated project records, educa
 4. Read the [Cloudflare learning hub](../cloudflare/README.md).
 5. Use the [glossary](../cloudflare/glossary.md) when technical terms are unfamiliar.
 6. Open the [animation gallery](../media/README.md) for the referenced X post.
-7. Try the [24-interaction UI Lab](../showcase/README.md) in the browser.
+7. Try the [24-interaction UI Lab](https://xyznemui.github.io/notion-archive/showcase/) or read the [showcase guide](../showcase/README.md).
 
 ### RUA maintainer
 1. Read the [RUA project overview](../projects/rua-whatsapp-cloud-api-cloudflare-worker.md).
