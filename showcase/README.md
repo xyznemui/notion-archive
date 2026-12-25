@@ -5,10 +5,10 @@ A public, no-build interactive showcase inside the Notion Archive. It contains *
 ## Open the live preview
 
 - **Repository source:** [showcase/index.html](index.html)
-- **GitHub Pages URL (after Pages is configured):** https://xyznemui.github.io/notion-archive/showcase/
-- **No-setup HTML preview:** https://htmlpreview.github.io/?https://github.com/xyznemui/notion-archive/blob/main/showcase/index.html
+- **Open the live HTML preview now:** https://htmlpreview.github.io/?https://github.com/xyznemui/notion-archive/blob/main/showcase/index.html
+- **View source on GitHub:** [index.html](index.html)
 
-The source file is deliberately self-contained: HTML, CSS, and JavaScript are all in one document. It has no build system, external fonts, remote images, npm packages, or third-party runtime dependencies.
+The source file is deliberately self-contained: HTML, CSS, and JavaScript are all in one document. It has no build system, external fonts, remote images, npm packages, or third-party runtime dependencies. The preview is served by HTMLPreview; the source remains in this repository.
 
 ## 24 interactive features
 
@@ -70,6 +70,6 @@ python3 -m http.server 8080
 
 Then open `http://localhost:8080/showcase/` from the repository root.
 
-## Publishing with GitHub Pages
+## Optional permanent hosting
 
-The repository includes a GitHub Actions workflow at `.github/workflows/pages.yml`. To publish the showcase at the Pages URL above, open the repository's **Settings → Pages** and choose **GitHub Actions** as the deployment source. Once enabled, pushes to `main` that change the showcase trigger the workflow.
+GitHub Pages is not enabled for this repository yet. To give the showcase a first-party URL under `github.io`, open **Settings → Pages** and choose a deployment source. The self-contained file is already prepared for static hosting; the HTMLPreview link above works without this setting.
