@@ -1,104 +1,115 @@
 # Cloudflare Learning & Infrastructure Hub
 
-A practical learning library built around the RUA architecture. Start with the learning path if you are new to Cloudflare, or open a focused guide when you need a specific topic.
+A deep learning library built around the documented RUA and DEWAWIBU architectures. It takes readers from first Worker concepts through distributed systems, security, operations, and release engineering.
 
-> **Scope and accuracy:** RUA resource names and status notes refer to a 25 December 2026 Notion snapshot. They are not a live audit. Tutorials explain general concepts and must be checked against current Cloudflare documentation before implementation.
+> **Scope and accuracy:** RUA resource names and operational states refer to the 25 December 2026 Notion snapshot; DEWAWIBU facts refer to the 23 December 2026 snapshot. This is not a live infrastructure audit. Some guides contain general engineering recommendations and illustrative examples, not implemented project features.
 
 ## Learning dashboard
 
+### Foundations
+
 | Level | Guide | What you will learn |
 | --- | --- | --- |
-| Beginner | [Learning path](learning-path.md) | A structured route from first concepts to system maintenance |
-| Beginner | [Workers fundamentals](workers-fundamentals.md) | HTTP lifecycle, bindings, environments, and deployment concepts |
-| Beginner → Intermediate | [Queues and event-driven design](queues-and-events.md) | Producers, consumers, schemas, retries, idempotency, DLQs |
-| Intermediate | [D1 data layer](d1-data-layer.md) | SQL, schema design, migrations, indexes, transactions, retention |
-| Intermediate | [KV storage and caching](kv-storage.md) | Key design, TTL, consistency, cache-aside, deduplication limits |
+| Beginner | [Learning path](learning-path.md) | A guided path from first concepts to maintenance |
+| Beginner | [Workers fundamentals](workers-fundamentals.md) | HTTP lifecycle, runtime, bindings, environments |
+| Beginner | [Wrangler environments](wrangler-environments.md) | Configuration, secrets, staging, production |
+| Reference | [Glossary](glossary.md) | Cloudflare and distributed-systems terms |
+
+### Storage and state
+
+| Level | Guide | What you will learn |
+| --- | --- | --- |
+| Intermediate | [D1 data layer](d1-data-layer.md) | SQL, schema design, migrations, indexing, transactions |
+| Intermediate | [KV storage](kv-storage.md) | Key design, TTL, consistency, caching patterns |
 | Intermediate | [Durable Objects](durable-objects.md) | Stateful coordination, storage, alarms, migrations |
-| Intermediate | [R2 object storage](r2-object-storage.md) | File storage, private/public access, lifecycle, signed URLs |
-| Intermediate | [Service bindings](service-bindings.md) | Internal Worker calls, service contracts, failure behavior |
+| Intermediate | [R2 object storage](r2-object-storage.md) | Files, private/public access, lifecycle, signed URLs |
+| Advanced | [Backups and disaster recovery](backups-and-disaster-recovery.md) | RPO/RTO, restore planning, D1 Time Travel, replay safety |
+
+### Networking and asynchronous architecture
+
+| Level | Guide | What you will learn |
+| --- | --- | --- |
+| Beginner → Intermediate | [Queues and events](queues-and-events.md) | Producers, consumers, event schemas, retries, idempotency |
+| Intermediate | [Service bindings](service-bindings.md) | Internal Worker calls, contracts, failure behavior |
 | Intermediate | [Scheduled Workers](scheduled-workers.md) | Cron, bounded jobs, checkpoints, overlap safety |
-| Intermediate | [Wrangler environments](wrangler-environments.md) | Configuration, dev/staging/prod separation, secrets |
-| Intermediate → Advanced | [Webhook engineering](webhook-engineering.md) | Signature validation, event identity, request path, Meta boundaries |
-| Intermediate | [Security model](security-model.md) | Access, authorization, secrets, privacy and threat modelling |
-| Advanced | [Reliability patterns](reliability-patterns.md) | Backpressure, idempotency, retries, degradation, recovery |
-| Advanced | [Observability and troubleshooting](observability-and-troubleshooting.md) | Logs, metrics, traces, health checks, incident diagnosis |
-| Advanced | [Testing and CI](testing-and-ci.md) | Runtime tests, integration tests, CI security, release gates |
-| Advanced | [Release engineering](release-engineering.md) | Staging, traffic shift, verification, rollback |
-| Advanced | [Incident runbooks](incident-runbooks.md) | Practical diagnostic procedures for common failures |
+| Intermediate | [Workflows vs Queues](workflows-vs-queues.md) | When to use durable orchestration, messaging, or stateful objects |
+| Intermediate | [Caching and performance](caching-and-performance.md) | Cache mechanisms, cache keys, TTL, privacy, performance |
+| Intermediate | [Rate limiting and abuse prevention](rate-limiting-and-abuse.md) | Identity keys, approximate limits, quotas, abuse controls |
+
+### Application engineering and security
+
+| Level | Guide | What you will learn |
+| --- | --- | --- |
+| Intermediate | [API design](api-design.md) | Contracts, validation, error models, pagination, versioning |
+| Intermediate → Advanced | [Webhook engineering](webhook-engineering.md) | Signature checks, event identity, Meta boundaries |
+| Intermediate | [Security model](security-model.md) | Access, authorization, secrets, privacy, threat models |
 | Advanced | [Provider integration playbook](provider-integration-playbook.md) | Credentials, allowlists, adapter contracts, dry-run rollout |
+
+### Testing, reliability, and operations
+
+| Level | Guide | What you will learn |
+| --- | --- | --- |
+| Advanced | [Testing and CI](testing-and-ci.md) | Workers runtime tests, integration tests, CI security |
+| Advanced | [Reliability patterns](reliability-patterns.md) | Backpressure, idempotency, retries, degradation |
+| Advanced | [Observability and troubleshooting](observability-and-troubleshooting.md) | Logs, metrics, traces, incident diagnosis |
+| Advanced | [Capacity and cost](capacity-and-cost.md) | Workload sizing, performance budgets, cost model |
+| Advanced | [Release engineering](release-engineering.md) | Staging, traffic shifts, verification, rollback |
+| Advanced | [Incident runbooks](incident-runbooks.md) | Diagnostic procedures for common failures |
 | Reference | [Architecture decisions](architecture-decisions.md) | Why RUA's important system boundaries exist |
-| Practical | [Hands-on labs](learning-labs.md) | Ten exercises using synthetic data and non-production resources |
-| Reference | [Glossary](glossary.md) | Cloudflare and distributed-systems vocabulary |
-
-## RUA architecture and operations
-
-- [RUA platform architecture](rua-platform.md) — Workers, Queues, D1, bindings, event flow, and responsibilities.
-- [Operations and security checklist](operations.md) — administrative access, production release safeguards, privacy, and verification.
-- [RUA project overview](../projects/rua-whatsapp-cloud-api-cloudflare-worker.md) — broader project context.
-- [Original Notion source export](../archive/raw/notion-rua-whatsapp-cloud-api-cloudflare-worker.md) — chronological source record.
+| Practical | [Hands-on labs](learning-labs.md) | Ten safe exercises using synthetic data |
 
 ## Learning route
 
 ```mermaid
 flowchart TD
-    A[Start: understand the system] --> B[Workers and Wrangler]
-    B --> C[Storage: KV, D1, Durable Objects, R2]
-    C --> D[Queues and service communication]
-    D --> E[Webhook and security boundaries]
+    A[Start: understand Workers] --> B[Wrangler and configuration]
+    B --> C[Storage: D1, KV, DO, R2]
+    C --> D[Queues, service bindings, Workflows]
+    D --> E[API, webhook, security]
     E --> F[Testing and observability]
-    F --> G[Reliability and provider integrations]
+    F --> G[Reliability and capacity]
     G --> H[Hands-on labs]
     H --> I[Release and incident operations]
+    I --> J[Architecture decision review]
 ```
 
-## What this library covers
-
-### Compute and execution
-Workers receive HTTP requests, Queue batches, and scheduled events. Bindings expose controlled access to platform resources. Wrangler configuration determines how code, bindings, compatibility settings, and environments are assembled.
-
-### Messaging and integration
-Queues decouple a fast ingress path from background processing. Consumers must handle duplicates, bounded retries, schema evolution, poison messages, and dead-letter behavior. Service bindings solve synchronous internal request/response communication.
-
-### Data and files
-D1 stores relational records. KV suits read-heavy distributed key-value patterns with eventual-consistency considerations. Durable Objects coordinate state for a logical identity. R2 stores unstructured files and objects.
-
-### Security
-Webhook signatures, Cloudflare Access, application authorization, least privilege, secret management, upload validation, and privacy-safe logging protect trust boundaries.
-
-### Operations and reliability
-Health checks, metrics, logs, traces, synthetic tests, release verification, backpressure, incident response, rollback, and recovery planning help maintain service quality.
-
-## RUA resource map
+## RUA platform map
 
 | Resource | Name | Learning topic |
 | --- | --- | --- |
-| Main Worker | `rua-wa-webhook` | HTTP ingress and webhook validation |
-| Support Worker | `rua-support-worker` | Queue consumer and support processing |
-| Integration Worker | `rua-integrations-worker` | Guarded background jobs |
-| Queue | `rua-support-events` | Event decoupling |
-| Queue | `rua-integration-jobs` | Asynchronous job processing |
-| D1 | `rua-support-data` | Durable sidecar records |
+| Main Worker | `rua-wa-webhook` | HTTP ingress, webhook validation |
+| Support Worker | `rua-support-worker` | Queue consumer, support processing |
+| Integration Worker | `rua-integrations-worker` | Guarded asynchronous jobs |
+| Queue | `rua-support-events` | Webhook event decoupling |
+| Queue | `rua-integration-jobs` | Integration-job processing |
+| D1 | `rua-support-data` | Sidecar operational records |
 | Durable Objects | `CustomerStore`, `MessageGuard` | Existing state and request protection |
 
-The resource map is a dated inventory. Do not infer current deployment state or add unrecorded R2/Cron resources to RUA.
+The resource map is a dated RUA inventory. R2, Workflows, Workers Cache, and some other products are covered as learning subjects but are **not** recorded as deployed RUA resources. Likewise, guides about caching, rate limiting, backups, and workflows are recommendations unless the live implementation confirms otherwise.
 
-## Related public material
+## Project and media links
 
-- [DEWAWIBU WEB architecture guide](../projects/dewawibu-architecture-guide.md)
-- [All ten animations from the referenced X post](../media/README.md)
+- [RUA project overview](../projects/rua-whatsapp-cloud-api-cloudflare-worker.md)
+- [DEWAWIBU architecture guide](../projects/dewawibu-architecture-guide.md)
+- [DEWAWIBU account and membership guide](../projects/dewawibu-account-and-membership.md)
+- [DEWAWIBU payments and integrations](../projects/dewawibu-payments-and-integrations.md)
+- [ARTIFICIAL MESSIAH WAR public media gallery](../media/README.md)
 
 ## Safety boundary
 
-Do not use production credentials or customer data for tutorials. Do not deploy experimental code to production, alter WhatsApp coexistence, or enable provider adapters as part of learning. The recorded RUA integration sidecar is in dry-run mode; a provider name in the registry is not proof of a working integration.
+Do not use production credentials or customer data for tutorials. Do not deploy experimental code to production, alter WhatsApp coexistence, or enable provider adapters as part of learning. The recorded RUA integration sidecar is in dry-run mode; a provider name in a registry is not proof of a working integration.
 
 ## Official Cloudflare references
 
 - [Workers](https://developers.cloudflare.com/workers/)
 - [Workers runtime APIs](https://developers.cloudflare.com/workers/runtime-apis/)
 - [Queues](https://developers.cloudflare.com/queues/)
+- [Workflows](https://developers.cloudflare.com/workflows/)
 - [D1](https://developers.cloudflare.com/d1/)
 - [KV](https://developers.cloudflare.com/kv/)
 - [Durable Objects](https://developers.cloudflare.com/durable-objects/)
 - [R2](https://developers.cloudflare.com/r2/)
+- [Workers Cache](https://developers.cloudflare.com/workers/cache/)
+- [Rate Limiting API](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
 - [Workers observability](https://developers.cloudflare.com/workers/observability/)
 - [Wrangler](https://developers.cloudflare.com/workers/wrangler/)
