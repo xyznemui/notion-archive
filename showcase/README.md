@@ -2,13 +2,14 @@
 
 A public, no-build interactive showcase inside the Notion Archive. It contains **24 working UI demonstrations** that can be opened in a browser.
 
-## Open the live preview
+## Open the live site
 
+- **Live interactive showcase:** https://xyznemui.github.io/notion-archive/showcase/
+- **Site landing page:** https://xyznemui.github.io/notion-archive/
 - **Repository source:** [showcase/index.html](index.html)
-- **Open the live HTML preview now:** https://htmlpreview.github.io/?https://github.com/xyznemui/notion-archive/blob/main/showcase/index.html
-- **View source on GitHub:** [index.html](index.html)
+- **Fallback preview:** https://htmlpreview.github.io/?https://github.com/xyznemui/notion-archive/blob/main/showcase/index.html
 
-The source file is deliberately self-contained: HTML, CSS, and JavaScript are all in one document. It has no build system, external fonts, remote images, npm packages, or third-party runtime dependencies. The preview is served by HTMLPreview; the source remains in this repository.
+The site is published by GitHub Actions to GitHub Pages. The source file is deliberately self-contained: HTML, CSS, and JavaScript are all in one document. It has no build system, external fonts, remote images, npm packages, or third-party runtime dependencies.
 
 ## 24 interactive features
 
@@ -70,6 +71,8 @@ python3 -m http.server 8080
 
 Then open `http://localhost:8080/showcase/` from the repository root.
 
-## Optional permanent hosting
+## Publishing
 
-GitHub Pages is not enabled for this repository yet. To give the showcase a first-party URL under `github.io`, open **Settings → Pages** and choose a deployment source. The self-contained file is already prepared for static hosting; the HTMLPreview link above works without this setting.
+GitHub Pages is enabled with **GitHub Actions** as the publishing source. The workflow at `.github/workflows/pages.yml` assembles the site landing page and showcase, validates the output paths, uploads the artifact, and deploys it. Changes to `site/**`, `showcase/**`, or the Pages workflow trigger a new deployment.
+
+Workflow status: [Publish Ruang UI Lab to GitHub Pages](https://github.com/xyznemui/notion-archive/actions/workflows/pages.yml).
