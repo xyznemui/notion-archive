@@ -34,22 +34,51 @@ The 10-page listing includes project pages, database pages, and the Agent Operat
 
 ## Additional learning documentation
 
-The following guides are educational documentation created for this public repository, not additional Notion-exported source pages:
+The following educational guides were created for this public repository. They are not additional Notion-exported source pages, and general recommendations are not claims about currently deployed features.
+
+### Cloudflare
 
 - [Cloudflare learning hub](cloudflare/README.md)
-- [RUA platform architecture](cloudflare/rua-platform.md)
-- [Cloudflare hands-on labs](cloudflare/learning-labs.md)
-- [DEWAWIBU architecture and product guide](projects/dewawibu-architecture-guide.md)
-- [DEWAWIBU account and membership guide](projects/dewawibu-account-and-membership.md)
-- [DEWAWIBU payments and integrations guide](projects/dewawibu-payments-and-integrations.md)
-- [DEWAWIBU security and release guide](projects/dewawibu-security-and-release.md)
+- [Workers fundamentals](cloudflare/workers-fundamentals.md)
+- [Queues and events](cloudflare/queues-and-events.md)
+- [D1 data layer](cloudflare/d1-data-layer.md)
+- [KV storage](cloudflare/kv-storage.md)
+- [Durable Objects](cloudflare/durable-objects.md)
+- [R2 object storage](cloudflare/r2-object-storage.md)
+- [Service bindings](cloudflare/service-bindings.md)
+- [Scheduled Workers](cloudflare/scheduled-workers.md)
+- [Wrangler environments](cloudflare/wrangler-environments.md)
+- [API design](cloudflare/api-design.md)
+- [Webhook engineering](cloudflare/webhook-engineering.md)
+- [Rate limiting and abuse prevention](cloudflare/rate-limiting-and-abuse.md)
+- [Caching and performance](cloudflare/caching-and-performance.md)
+- [Workflows vs Queues](cloudflare/workflows-vs-queues.md)
+- [Security model](cloudflare/security-model.md)
+- [Testing and CI](cloudflare/testing-and-ci.md)
+- [Reliability patterns](cloudflare/reliability-patterns.md)
+- [Capacity and cost](cloudflare/capacity-and-cost.md)
+- [Backups and disaster recovery](cloudflare/backups-and-disaster-recovery.md)
+- [Observability and troubleshooting](cloudflare/observability-and-troubleshooting.md)
+- [Release engineering](cloudflare/release-engineering.md)
+- [Incident runbooks](cloudflare/incident-runbooks.md)
+- [Architecture decisions](cloudflare/architecture-decisions.md)
+- [Provider integration playbook](cloudflare/provider-integration-playbook.md)
+- [Hands-on labs](cloudflare/learning-labs.md)
+- [Glossary](cloudflare/glossary.md)
+
+### DEWAWIBU WEB
+
+- [Architecture and product engineering](projects/dewawibu-architecture-guide.md)
+- [Accounts, membership and entitlements](projects/dewawibu-account-and-membership.md)
+- [Payments and provider integrations](projects/dewawibu-payments-and-integrations.md)
+- [Security, privacy and release readiness](projects/dewawibu-security-and-release.md)
 
 ## External media reference
 
 - [ARTIFICIAL MESSIAH WAR — original X post](https://x.com/KungfuHavestyle/status/2136181124699427291)
 - [Public animation gallery](media/README.md)
 
-The gallery links to the original X-hosted media and includes source attribution. It is not part of the Notion export and does not rehost the creator's animation files.
+The gallery links to the original X-hosted MP4 streams and displays source-attributed preview images. It is not part of the Notion export and does not rehost the creator's animation files.
 
 ## Export limitations
 
